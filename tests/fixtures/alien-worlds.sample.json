@@ -1,0 +1,1191 @@
+{
+ "format": "alien-worlds-data/1",
+ "name": "Invented sample pack",
+ "note": "A sample: every word here is invented for the tests and comes from no book.",
+ "tables": {
+  "star.type": {
+   "dice": "D6",
+   "ref": "Core rulebook ch. 12, p.330",
+   "rows": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": "Sample star 1",
+     "mod": {
+      "count.gas": 2,
+      "world.temperature": -3
+     }
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": "Sample star 2"
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": "Sample star 3"
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": "Sample star 4"
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": "Sample star 5"
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": "Sample star 6"
+    }
+   ]
+  },
+  "system.gasGiant": {
+   "dice": "D6",
+   "ref": "Core rulebook ch. 12, p.340",
+   "provisional": true,
+   "rows": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": ""
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    }
+   ]
+  },
+  "system.belt": {
+   "dice": "D6",
+   "ref": "Core rulebook ch. 12, p.340",
+   "provisional": true,
+   "rows": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": ""
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    }
+   ]
+  },
+  "world.size": {
+   "dice": "2D6",
+   "ref": "Core rulebook ch. 12, pp.331–337",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": "Sample size 2"
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": "Sample size 3"
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": "Sample size 4"
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": "Sample size 5"
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": "Sample size 6"
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": "Sample size 7"
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": "Sample size 8"
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": "Sample size 9"
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": "Sample size 10"
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": "Sample size 11"
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": "Sample size 12"
+    }
+   ]
+  },
+  "world.atmosphere": {
+   "dice": "2D6",
+   "ref": "Core rulebook ch. 12, pp.331–337",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "world.temperature": {
+   "dice": "2D6",
+   "ref": "Core rulebook ch. 12, pp.331–337",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": "Sample frozen",
+     "use": {
+      "world.terrain": "world.terrainIce"
+     }
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": "Sample frozen",
+     "use": {
+      "world.terrain": "world.terrainIce"
+     }
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": "Sample frozen",
+     "use": {
+      "world.terrain": "world.terrainIce"
+     }
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": "Sample mild"
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": "Sample mild"
+    }
+   ]
+  },
+  "world.geosphere": {
+   "dice": "2D6",
+   "ref": "Core rulebook ch. 12, pp.331–337",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "world.terrain": {
+   "dice": "D66",
+   "ref": "Core rulebook ch. 12, pp.331–337",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": "Sample terrain 11"
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": "Sample terrain 12"
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": "Sample terrain 13"
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": "Sample terrain 14"
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": "Sample terrain 15"
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": "Sample terrain 16"
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": "Sample terrain 21"
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": "Sample terrain 22"
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": "Sample terrain 23"
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": "Sample terrain 24"
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": "Sample terrain 25"
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": "Sample terrain 26"
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": "Sample terrain 31"
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": "Sample terrain 32"
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": "Sample terrain 33"
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": "Sample terrain 34"
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": "Sample terrain 35"
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": "Sample terrain 36"
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": "Sample terrain 41"
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": "Sample terrain 42"
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": "Sample terrain 43"
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": "Sample terrain 44"
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": "Sample terrain 45"
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": "Sample terrain 46"
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": "Sample terrain 51"
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": "Sample terrain 52"
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": "Sample terrain 53"
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": "Sample terrain 54"
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": "Sample terrain 55"
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": "Sample terrain 56"
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": "Sample terrain 61"
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": "Sample terrain 62"
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": "Sample terrain 63"
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": "Sample terrain 64"
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": "Sample terrain 65"
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": "Sample terrain 66"
+    }
+   ]
+  },
+  "world.terrainIce": {
+   "dice": "2D6",
+   "ref": "Core rulebook ch. 12, pp.331–337",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": "Sample ice terrain 2"
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": "Sample ice terrain 3"
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": "Sample ice terrain 4"
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": "Sample ice terrain 5"
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": "Sample ice terrain 6"
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": "Sample ice terrain 7"
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": "Sample ice terrain 8"
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": "Sample ice terrain 9"
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": "Sample ice terrain 10"
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": "Sample ice terrain 11"
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": "Sample ice terrain 12"
+    }
+   ]
+  },
+  "colony.size": {
+   "dice": "2D6",
+   "ref": "Core rulebook ch. 12, pp.337–339",
+   "provisional": true,
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": "Sample small",
+     "d": "An invented note."
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": "Sample big",
+     "d": "An invented note.",
+     "rolls": {
+      "colony.faction": "3",
+      "colony.orbital": "2"
+     },
+     "mod": {
+      "colony.hook": 1
+     }
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": "Sample big",
+     "d": "An invented note.",
+     "rolls": {
+      "colony.faction": "3",
+      "colony.orbital": "2"
+     },
+     "mod": {
+      "colony.hook": 1
+     }
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": "Sample big",
+     "d": "An invented note.",
+     "rolls": {
+      "colony.faction": "3",
+      "colony.orbital": "2"
+     },
+     "mod": {
+      "colony.hook": 1
+     }
+    }
+   ]
+  },
+  "colony.mission": {
+   "dice": "D66",
+   "ref": "Core rulebook ch. 12, pp.337–339",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    }
+   ]
+  },
+  "colony.orbital": {
+   "dice": "D6",
+   "ref": "Core rulebook ch. 12, pp.337–339",
+   "provisional": true,
+   "rows": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": ""
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    }
+   ]
+  },
+  "colony.faction": {
+   "dice": "D66",
+   "ref": "Core rulebook ch. 12, pp.337–339",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    }
+   ]
+  },
+  "colony.allegiance": {
+   "dice": "D6",
+   "ref": "Core rulebook ch. 12, pp.337–339",
+   "provisional": true,
+   "rows": [
+    {
+     "lo": 1,
+     "hi": 1,
+     "n": ""
+    },
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    }
+   ]
+  },
+  "colony.hook": {
+   "dice": "D66",
+   "ref": "Core rulebook ch. 12, pp.337–339",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 36,
+     "n": "Sample hook low"
+    },
+    {
+     "lo": 41,
+     "hi": 66,
+     "n": "Sample hook high"
+    }
+   ]
+  }
+ },
+ "gazetteer": [
+  {
+   "name": "Sample World",
+   "territory": "Sample Reach",
+   "system": "Sample System",
+   "text": "Invented.",
+   "rumour": "Also invented.",
+   "source": "nowhere",
+   "stats": {
+    "population": "12",
+    "climate": "Sample"
+   }
+  }
+ ]
+}
