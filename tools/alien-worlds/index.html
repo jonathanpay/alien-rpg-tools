@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Nova+Mono&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 /* A colonial survey terminal. Light theme: the printout, dot-matrix ink on pale green-bar paper. Dark theme: the
    terminal itself, phosphor green on black, with amber for anything that needs a decision. */
@@ -16,10 +16,10 @@
   --ground:#e7eae3; --sheet:#f5f6f1; --line:#21332b; --line-soft:rgba(33,51,43,.25); --line-faint:rgba(33,51,43,.08);
   --ink:#18221d; --muted:#5b6a62; --accent:#a8461c; --accent-soft:rgba(168,70,28,.1); --signal:#2b6b4f; --bar:rgba(43,107,79,.06);
   --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  /* Headings: OCR A Extended, the machine-readable face of the films' terminals. It is a licensed font, not on any
-     free font service, so the page asks for it by its installed names (it ships with Windows and Microsoft Office)
-     and falls back to the data font where it isn't installed. It has one weight, so headings are never bolded. */
-  --font-heading:"OCR A Extended","OCR A Std","OCR-A","OCR A",var(--font-data);
+  /* Headings: OCR A Extended, the machine-readable face of the films' terminals. It is a licensed font no free
+     service hosts, so where it is installed (Windows and Microsoft Office ship it) the page uses it, and everywhere
+     else Nova Mono from Google Fonts, the closest free match. One weight in both, so headings are never bolded. */
+  --font-heading:"OCR A Extended","OCR A Std","OCR-A","OCR A","Nova Mono",var(--font-data);
   --font-body:"IBM Plex Sans",system-ui,sans-serif;
   --font-data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --step--1:.8rem; --step-0:.95rem; --step-1:1.2rem; --step-2:1.7rem;
