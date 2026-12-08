@@ -111,7 +111,14 @@ function readout(l, rerollLabel = "Reroll") {
   if (l.rows) {
     const sel = h("select", { "aria-label": `Pick the ${l.label.toLowerCase()}`, onchange: e => { M.setPick(B, l.key, e.target.value === "" ? null : parseInt(e.target.value, 10)); redraw(); } },
       h("option", { value: "", text: "As rolled" }),
-      l.rows.map((r, i) => h("option", { value: String(i), text: `${r.lo === r.hi ? r.lo : `${r.lo}–${r.hi}`} ${r.n}` })));
+      l.rows.map((r, i) => {
+        /* Rows that share a name (the job's sixteen rows have four) are told apart by what else they carry. */
+        const twin = l.rows.some((o, j) => j !== i && o.n === r.n);
+        const plural = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
+        const more = twin ? [r.d && r.d.replace(/[.]$/, ""), r.pay && `UA$${r.pay}k`,
+          r.complications != null && plural(r.complications, "complication"), r.rewards != null && plural(r.rewards, "reward")].filter(Boolean) : [];
+        return h("option", { value: String(i), text: `${r.lo === r.hi ? r.lo : `${r.lo}–${r.hi}`} ${r.n}${more.length ? " — " + more.join(" · ") : ""}` });
+      }));
     sel.value = l.picked == null ? "" : String(l.picked);
     ctl.append(sel);
   }
@@ -192,6 +199,7 @@ function drawBriefing() {
       h("div", { class: "ctl noprint" }, h("button", { class: "mini", type: "button", text: "Reroll", "aria-label": "Reroll the pay", onclick: () => { for (const k of Object.keys(B.raw)) if (k.startsWith("pay.")) delete B.raw[k]; redraw(); } }))));
   }
   if (!RUN.count) lines.append(h("div", { class: "line" }, h("div", { class: "tag", text: "Complications" }), h("div", { class: "val" }, h("span", { class: "muted", text: "None" })), h("div", {})));
+  if (!RUN.rewards) lines.append(h("div", { class: "line" }, h("div", { class: "tag", text: "Reward" }), h("div", { class: "val" }, h("span", { class: "muted", text: "None beyond the pay" })), h("div", {})));
   const opts = h("div", { class: "row noprint opts" });
   if (!RUN.countFromJob) {
     const cs = h("select", { "aria-label": "How many complications", onchange: e => { B.complications = parseInt(e.target.value, 10); redraw(); } },
@@ -204,7 +212,7 @@ function drawBriefing() {
     h("h2", { text: "The mission" }),
     opts,
     lines,
-    RUN.countFromJob ? h("p", { class: "note noprint", text: `The job sets the number of complications: ${RUN.count}.` })
+    RUN.countFromJob ? h("p", { class: "note noprint", text: `The job sets the number of complications (${RUN.count})${RUN.rewardsFromJob ? ` and of reward rolls (${RUN.rewards})` : ""}.` })
       : h("p", { class: "note noprint", text: P.tables["mission.job"] ? "This job row doesn't say how many complications; choose above." : `With no job table in your data file, choose how many complications (the job sets it in the book: ${M.TABLES["mission.job"].ref}).` }),
     h("p", { class: "status", id: "brief-status", role: "status" })));
 

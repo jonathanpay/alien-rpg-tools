@@ -27,11 +27,11 @@ const BBW = "Building Better Worlds appendix";
 
 /* Every table the generators roll, in the order they are rolled. `ref` is where to look it up. */
 export const META = {
-  "star.type":          { label: "Star type",             dice: "D6",  section: "system", ref: `${CORE}, p.330` },
-  "system.gasGiant":    { label: "Gas giant features",    dice: "D6",  section: "system", ref: `${CORE}, p.340`, provisional: true },
-  "system.belt":        { label: "Asteroid belt features", dice: "D6", section: "system", ref: `${CORE}, p.340`, provisional: true },
-  "world.size":         { label: "Size",                  dice: "2D6", section: "world",  ref: `${CORE}, pp.331–337` },
-  "world.atmosphere":   { label: "Atmosphere",            dice: "2D6", section: "world",  ref: `${CORE}, pp.331–337` },
+  "star.type":          { label: "Star type",             dice: "D6",  section: "system", ref: `${CORE}, pp.330, 340`, provisional: true },
+  "system.gasGiant":    { label: "Gas giant features",    dice: "D6",  section: "system", ref: `${CORE}, p.340` },
+  "system.belt":        { label: "Asteroid belt features", dice: "D6", section: "system", ref: `${CORE}, p.340` },
+  "world.size":         { label: "Size",                  dice: "2D6", section: "world",  ref: `${CORE}, p.332` },
+  "world.atmosphere":   { label: "Atmosphere",            dice: "2D6", section: "world",  ref: `${CORE}, pp.332–333` },
   "world.temperature":  { label: "Temperature",           dice: "2D6", section: "world",  ref: `${CORE}, pp.331–337` },
   "world.geosphere":    { label: "Geosphere",             dice: "2D6", section: "world",  ref: `${CORE}, pp.331–337` },
   "world.terrain":      { label: "Terrain",               dice: "D66", section: "world",  ref: `${CORE}, pp.331–337` },
@@ -40,8 +40,8 @@ export const META = {
   "colony.mission":     { label: "Colony mission",        dice: "D66", section: "colony", ref: `${CORE}, pp.337–339` },
   "colony.orbital":     { label: "Orbital component",     dice: "D6",  section: "colony", ref: `${CORE}, pp.337–339`, provisional: true },
   "colony.faction":     { label: "Colony faction",        dice: "D66", section: "colony", ref: `${CORE}, pp.337–339` },
-  "colony.allegiance":  { label: "Colony allegiance",     dice: "D6",  section: "colony", ref: `${CORE}, pp.337–339`, provisional: true },
-  "colony.hook":        { label: "Scenario hook",         dice: "D66", section: "colony", ref: `${CORE}, pp.337–339` },
+  "colony.allegiance":  { label: "Colony allegiance",     dice: "3D6", section: "colony", ref: `${CORE}, p.338` },
+  "colony.hook":        { label: "Scenario hook",         dice: "D66", section: "colony", ref: `${CORE}, p.339` },
 
   /* Building Better Worlds. `tens` tables take their modifiers on the tens die, so +1 is ten more and the result
    * can run past 66; `extra` adds rows the dice alone can't reach. `total` isn't rolled: it's looked up by a sum. */

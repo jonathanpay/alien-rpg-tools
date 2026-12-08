@@ -316,3 +316,28 @@ test('the private pack has every Building Better Worlds table, fully covered', {
     assert.ok(run.colony.development.name);
   }
 });
+
+test('the private pack has the core rulebook tables it can, fully covered', { skip: !have && 'private data not present' }, () => {
+  const p = M.readPack(JSON.parse(readFileSync(REAL, 'utf8')));
+  const core = ['star.type', 'system.gasGiant', 'system.belt', 'world.size', 'world.atmosphere', 'colony.allegiance', 'colony.hook'];
+  for (const id of core) {
+    const t = p.tables[id];
+    assert.ok(t, `${id} is filled`);
+    assert.equal(t.dice, M.META[id].dice, `${id} rolls ${M.META[id].dice}`);
+    for (const v of M.tableValues(id, t.dice)) assert.ok(M.lookup(t, v).row && M.lookup(t, v).row.n, `${id} has a row for ${v}`);
+  }
+  assert.deepEqual(p.tables['star.type'].rows.find(r => r.n === 'White Dwarf').mod, { 'count.gas': -4, 'count.terrestrial': -3, 'count.belt': -2 });
+  const tally = { gas: 0, belt: 0, allegiance: 0, hook: 0 };
+  for (let i = 0; i < 500; i++) {
+    const sv = M.blankSurvey(); sv.rules = 'core';
+    const run = M.runSurvey(p.tables, sv);
+    assert.ok(run.system.star.name, 'a star type');
+    for (const g of run.system.giants) { assert.ok(g.name); tally.gas++; }
+    for (const b of run.system.belts) { assert.ok(b.name); tally.belt++; }
+    if (run.colony.allegiance && run.colony.allegiance.name) tally.allegiance++;
+    if (run.colony.hooks && run.colony.hooks.some(h => h.name)) tally.hook++;
+  }
+  assert.ok(tally.gas > 0 && tally.belt > 0, 'giants and belts get features');
+  assert.equal(tally.allegiance, 500, 'every colony has an allegiance');
+  assert.equal(tally.hook, 500, 'every colony has a hook');
+});
