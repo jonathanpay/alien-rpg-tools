@@ -1,0 +1,249 @@
+{
+ "format": "alien-colony-data/1",
+ "name": "My ALIEN colony tables",
+ "note": "Fill in n (the result as your book names it) and d (a longer note) from your own book. colony.development is looked up by the attribute total: set lo and hi to the totals each level covers, and policies, builds (installations and projects together) and projects (the least number of projects among those builds) to the initiatives it allows. colony.incident is a D66 table: give each row its attribute changes as mod, e.g. {\"attr.spirit\": -1}, all to change every attribute, and staff (\"ill\" or \"killed\") where an officer falls. initiatives is a list: id, type (policy, installation or project), attr (the attribute it belongs to), n, d, effect (the rule in words), mod (attribute changes), and for installations role (a bonus die to an officer's roll, e.g. {\"director\": 1}), random (points to random attributes every Cycle), reroll (one incident reroll) or push (one officer's roll may be pushed). hazards lists the Survey results that add an incident roll: {\"table\": \"bbw.world.radiation\", \"names\": [\"…\"]}, with \"settled\": true for a regional terrain that counts only where the colony stands.",
+ "tables": {
+  "colony.development": {
+   "dice": "total",
+   "ref": "Building Better Worlds appendix, p.280",
+   "rows": [
+    {
+     "lo": null,
+     "hi": null,
+     "n": "",
+     "policies": null,
+     "builds": null,
+     "projects": null
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": "",
+     "policies": null,
+     "builds": null,
+     "projects": null
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": "",
+     "policies": null,
+     "builds": null,
+     "projects": null
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": "",
+     "policies": null,
+     "builds": null,
+     "projects": null
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": "",
+     "policies": null,
+     "builds": null,
+     "projects": null
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": "",
+     "policies": null,
+     "builds": null,
+     "projects": null
+    }
+   ]
+  },
+  "colony.incident": {
+   "dice": "D66",
+   "ref": "Building Better Worlds appendix, p.286",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    }
+   ]
+  }
+ },
+ "initiatives": [],
+ "hazards": []
+}

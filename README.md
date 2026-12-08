@@ -9,6 +9,7 @@ Built on the same pattern as `jonathanpay/coriolis-tools`: the page owns the mac
 | Path | What it does |
 |---|---|
 | `tools/alien-worlds/` | Survey. Rolls a star system, its main world and the colony on it, by the core rules or *Building Better Worlds*, line by line, with every modifier carried down the chain. Keeps a gazetteer of charted space. Saves surveys, copies them as Markdown, prints. |
+| `tools/alien-colony/` | Colony Cycle. Keeps a colony campaign in the *Building Better Worlds* style: the colony's six attributes, its command team and its initiatives, and the End of Cycle every six months of game time. Founds a colony from a Survey. |
 
 ### Survey
 
@@ -29,13 +30,40 @@ The tool loads `model.js` and `app.js` by relative path, so it works under any d
     python3 -m http.server 8000
     # then http://localhost:8000/tools/alien-worlds/
 
+### Colony Cycle
+
+Five tabs.
+
+- **Colony.** The colony's name, world, sponsors, mission, settled region and hazards; its six attributes and development level; the command team (seven posts, each with the attribute it answers for, its key skill, a name, PC or NPC, and its dice); and the initiatives running now. **From a survey** founds a colony from a Building Better Worlds survey saved in Survey in the same browser: names, mission, sponsors, region, starting attributes, and hazards counted from the data file.
+- **End of Cycle.** The four phases, worked out as you go and kept until you close the Cycle:
+  1. **Incidents:** a D66, one more for each hazard, keeping the highest.
+  2. **The command team:** each officer rolls their dice. A six is a success; none drops their attribute, one holds it, two or more raise it. The Supervisor moves two random attributes instead.
+     - Assistance adds up to three dice, and installations add theirs.
+     - Successes rolled at the table can be typed in.
+     - An officer with no dice holds an empty post and doesn't roll.
+  3. **Grow or decline:** the level before and after, and failure if an attribute reaches zero.
+  4. **Initiatives:** choose those for the Cycle to come, against what the level allows.
+
+  Any line can be rerolled. Installations that pay out every Cycle, reroll an incident or push a roll do so here.
+- **Initiatives.** Every policy, installation and project in your data file, by attribute, with **Commission now** for founding the colony or when the GM allows one mid-Cycle.
+- **Log.** Every closed Cycle: what happened, attributes before and after, and the level.
+- **Data.** Load the data file; download the blank template.
+
+How initiatives are applied is a reading of the rules worth knowing:
+- A policy's or project's attribute changes apply once, when it's commissioned, and are not repeated each Cycle.
+- An installation pays its one-off cost when it's built. After that its effect is always on.
+- Policies hold their slot for two Cycles, projects for one, installations for good.
+
+Colonies save in this browser as you go. Export and restore a backup from the side panel.
+
 ## Private data
 
-The tables and the gazetteer are book text. **They are never committed here, and the tool ships with none.** They live in the private `jonathanpay/alien-rpg` repository under `Tools Data/`, as `alien-worlds-data.private.json`, and are loaded in the browser, where they're held in that device's localStorage only. Nothing is fetched from the network.
+The tables and the gazetteer are book text. **They are never committed here, and the tool ships with none.** They live in the private `jonathanpay/alien-rpg` repository under `Tools Data/`, as `alien-worlds-data.private.json`, and are loaded in the browser, where they're held in that device's localStorage only. Colony Cycle's is `alien-colony-data.private.json` (format `alien-colony-data/1`), from the same folder: the development levels, the incident table, all 72 initiatives with their effects, and the Survey results that count as hazards. Nothing is fetched from the network.
 
 | Tool | File | Format |
 |---|---|---|
 | `tools/alien-worlds/` | `alien-worlds-data.private.json` | `alien-worlds-data/1` |
+| `tools/alien-colony/` | `alien-colony-data.private.json` | `alien-colony-data/1` |
 
 `tools/alien-worlds/alien-worlds-template.json` is the empty skeleton: every table id, its dice, one row per possible result, and no words. It's committed on purpose. `model.js` builds it (`blankTemplate()`), and a test fails if the committed file and the model ever disagree.
 
@@ -65,18 +93,18 @@ The transcriptions in `alien-rpg` give the generator's structure from core ruleb
 ```
 
   `then` is a follow-up roll the page makes and shows (dice multiplied together; `D666` reads three dice as digits). `at` places the main world on the chart: `moon` beside a gas giant, or its number out from the star. Regional terrain and resource potential take their modifiers on the tens die, so +1 turns 34 into 44 and results run past 66; each region's terrain moves only its own resource roll. A modifier of 50 or more forces the first row and shows as "set by an earlier result", which is how a tidally locked world gets no tilt. The colony's six attributes are D3+1, moved by `attr.*` modifiers from the mission and the settled region and never below 1, and the development level is looked up by their total (`"dice": "total"`).
-- The command team, initiatives and the colony cycle aren't in Survey. They belong in a colony campaign tool of their own.
+- The command team, initiatives and the colony cycle aren't in Survey: they're Colony Cycle's.
 
 ### The guard
 
-`tests/private-data.test.mjs` fails if a tracked file declares a book-derived format, if a tracked file is named `*.private.*`, if a committed `*-template.json` carries any words or a gazetteer, or if `.gitignore` loses its rules. Add a tool's format to `BOOK_FORMATS` when it gains a data file. It's the Coriolis guard, carried over.
+`tests/private-data.test.mjs` fails if a tracked file declares a book-derived format, if a tracked file is named `*.private.*`, if a committed `*-template.json` carries any words, a gazetteer, initiatives or hazards, or if `.gitignore` loses its rules. Add a tool's format to `BOOK_FORMATS` when it gains a data file. It's the Coriolis guard, carried over.
 
 ## Tests
 
     node --test "tests/*.test.mjs"
 
-Node 22 or later, no dependencies. Machinery tests run against `tests/fixtures/alien-worlds.sample.json`, an invented pack: the dice, chaining, modifiers, D66 stepping, `use` and `rolls`, rerolls and picks, gaps, saved-survey validation and Markdown. The Building Better Worlds machinery is tested against an invented pack inside the test file.
+Node 22 or later, no dependencies. Machinery tests run against `tests/fixtures/alien-worlds.sample.json`, an invented pack: the dice, chaining, modifiers, D66 stepping, `use` and `rolls`, rerolls and picks, gaps, saved-survey validation and Markdown. The Building Better Worlds machinery, and all of Colony Cycle's (phases, officers, installations, closing and failing a Cycle, saved colonies), are tested against invented packs inside the test files.
 
-One test reads the real pack and skips without it. Point `ALIEN_DATA` at the folder, or keep an `alien-rpg` clone beside this one:
+Three tests read the real packs and skip without them; one founds a colony from a Survey and plays fifty Cycles. Point `ALIEN_DATA` at the folder, or keep an `alien-rpg` clone beside this one:
 
     ALIEN_DATA="../alien-rpg/Tools Data" node --test "tests/*.test.mjs"
