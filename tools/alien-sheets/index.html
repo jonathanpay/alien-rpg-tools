@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALIEN Sheets</title>
+<meta name="description" content="Unofficial editable, printable sheets for ALIEN: The Roleplaying Game: characters, NPCs, ships, colonies and creatures, saved in your browser.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Nova+Mono&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Sheets, in Survey's livery. Light theme: the printout, dot-matrix ink on pale green-bar paper. Dark theme: the
+   terminal itself, phosphor green on black, with amber for anything that needs a decision. */
+:root{
+  --ground:#e7eae3; --sheet:#f5f6f1; --line:#21332b; --line-soft:rgba(33,51,43,.25); --line-faint:rgba(33,51,43,.08);
+  --ink:#18221d; --muted:#5b6a62; --accent:#a8461c; --accent-soft:rgba(168,70,28,.1); --signal:#2b6b4f; --bar:rgba(43,107,79,.06);
+  --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  /* Headings: OCR A Extended, the machine-readable face of the films' terminals. It is a licensed font no free
+     service hosts, so where it is installed (Windows and Microsoft Office ship it) the page uses it, and everywhere
+     else Nova Mono from Google Fonts, the closest free match. One weight in both, so headings are never bolded. */
+  --font-heading:"OCR A Extended","OCR A Std","OCR-A","OCR A","Nova Mono",var(--font-data);
+  --font-body:"IBM Plex Sans",system-ui,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --step--1:.8rem; --step-0:.95rem; --step-1:1.2rem; --step-2:1.7rem;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --ground:#060908; --sheet:#0c1210; --line:#7fe0a4; --line-soft:rgba(127,224,164,.28); --line-faint:rgba(127,224,164,.09);
+  --ink:#c9f2d6; --muted:#6f9c80; --accent:#f0b45a; --accent-soft:rgba(240,180,90,.12); --signal:#7fe0a4; --bar:rgba(127,224,164,.035); color-scheme:dark } }
+:root[data-theme="dark"]{
+  --ground:#060908; --sheet:#0c1210; --line:#7fe0a4; --line-soft:rgba(127,224,164,.28); --line-faint:rgba(127,224,164,.09);
+  --ink:#c9f2d6; --muted:#6f9c80; --accent:#f0b45a; --accent-soft:rgba(240,180,90,.12); --signal:#7fe0a4; --bar:rgba(127,224,164,.035); color-scheme:dark }
+
+*{box-sizing:border-box}
+body{margin:0}
+#site-nav{position:fixed;top:0;left:0;right:0;height:calc(32px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:#2c3e50;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:40;font-family:"Open Sans",system-ui,sans-serif;font-size:12px;line-height:1}
+.snav-brand{font-weight:700;color:#dfb81f;text-decoration:none;white-space:nowrap}
+.snav-brand:hover{color:#f0ca3a}
+.snav-links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+.snav-links a{color:rgba(255,255,255,.7);text-decoration:none;white-space:nowrap}
+.snav-links a:hover,.snav-brand:focus-visible,.snav-links a:focus-visible{color:#fff}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:var(--step-0);line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:calc(44px + env(safe-area-inset-top,0px)) 24px}
+h1,h2,h3{font-family:var(--font-heading);font-weight:400;text-transform:uppercase;margin:0;text-wrap:balance;letter-spacing:.02em;font-synthesis:none}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--signal)}
+
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px;border-bottom:1px solid var(--line-soft);padding-bottom:10px}
+.top h1{font-size:var(--step-2);color:var(--line);letter-spacing:.12em}
+.top .issued{font-family:var(--font-data);font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.top .sub{margin:2px 0 0;color:var(--muted);font-size:var(--step--1);max-width:70ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{background:none;border:1px solid var(--line-soft);padding:6px 14px;cursor:pointer;font-family:var(--font-display);font-weight:500;text-transform:uppercase;font-size:.95rem;letter-spacing:.1em;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent-soft);border-color:var(--line);color:var(--ink)}
+.nodata{margin:12px 0 0;padding:8px 12px;border:1px dashed var(--line-soft);font-size:var(--step--1);color:var(--muted)}
+.nodata button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline}
+
+.view{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+@media (max-width:900px){.view{grid-template-columns:minmax(0,1fr)}}
+.side{position:sticky;top:44px;max-height:calc(100vh - 56px);overflow:auto;display:flex;flex-direction:column;gap:14px}
+@media (max-width:900px){.side{position:static;max-height:none}}
+.main{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{border:1px solid var(--line-soft);background:var(--sheet);padding:14px;min-width:0;position:relative}
+.card h2{font-size:1.1rem;color:var(--line);margin-bottom:8px}
+.card h3{font-size:.95rem;color:var(--line);margin:14px 0 4px}
+.eyebrow{font-family:var(--font-data);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:var(--step--1)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stack{display:flex;flex-direction:column;gap:8px}
+.field{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 120px}
+.stack>.field{flex:0 0 auto}
+.field>span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--font-data)}
+.check{display:inline-flex;gap:6px;align-items:center;font-size:var(--step--1);cursor:pointer}
+select,input[type=text],input[type=number],input[type=search],textarea{background:var(--ground);border:1px solid var(--line-soft);padding:5px 7px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:70px}
+.btn{border:1px solid var(--line);background:var(--accent-soft);padding:7px 12px;cursor:pointer;font-family:var(--font-display);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:.95rem}
+.btn.primary{background:var(--line);color:var(--ground)}
+.btn.quiet{background:none;border-color:var(--line-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.mini{border:1px solid var(--line-soft);background:none;padding:2px 8px;cursor:pointer;font-family:var(--font-data);font-size:.78rem;white-space:nowrap}
+.chip{display:inline-block;font-family:var(--font-data);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-soft);padding:1px 6px;color:var(--muted);white-space:nowrap}
+.note{font-size:var(--step--1);color:var(--muted);margin:6px 0 0}
+.status{font-size:var(--step--1);color:var(--muted);min-height:1.2em;margin:4px 0 0}
+footer.notice{margin-top:24px;padding-top:10px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:var(--step--1);max-width:80ch}
+footer.notice a{color:inherit}
+
+/* Sheets */
+.sheet-title{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--line);padding-bottom:6px}
+.sheet-title h2{font-size:var(--step-2);color:var(--line);letter-spacing:.08em}
+.sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-top:12px}
+@media (max-width:700px){.sheet-grid{grid-template-columns:minmax(0,1fr)}}
+.sheet-grid>.wide,.sheet-grid>.table-section{grid-column:1/-1}
+.section{border:1px solid var(--line-soft);background:var(--sheet);padding:10px 12px;min-width:0}
+.section h3{font-size:.9rem;color:var(--line);border-bottom:1px solid var(--line-soft);padding-bottom:3px;margin-bottom:6px;letter-spacing:.08em}
+.fields{display:flex;flex-wrap:wrap;gap:8px 10px}
+.field.long{flex:1 1 100%}
+.checkfield{flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:6px;flex:0 0 auto}
+.checkfield>span{font-size:.78rem}
+.field input[type=number]{max-width:7em}
+.fieldwarn{font-size:.72rem;color:var(--accent)}
+.print-value{display:none}
+.attrgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.attrgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.attrbox{border:1px solid var(--line);padding:6px 8px;display:flex;flex-direction:column;gap:6px}
+.attrbox>.field{flex:0 0 auto}
+.attrfield>span{font-family:var(--font-heading);font-size:.9rem;color:var(--line);letter-spacing:.06em}
+.attrfield input{font-family:var(--font-data);font-size:1.2rem}
+.skills{display:flex;flex-direction:column;gap:3px;border-top:1px dotted var(--line-soft);padding-top:5px}
+.skillfield{flex-direction:row;justify-content:space-between;align-items:center;flex:0 0 auto;gap:6px;flex-wrap:wrap}
+.skillfield>span{font-size:.72rem}
+.skillfield input{max-width:4.5em!important;font-family:var(--font-data)}
+.skillfield .fieldwarn{flex-basis:100%}
+.derived{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-family:var(--font-data);font-size:.8rem;color:var(--muted)}
+.derived b{color:var(--line);font-weight:500;font-size:1rem}
+.derived .hot,.derived .hot b{color:var(--accent)}
+.encumbrance .derived{margin-top:0}
+.table-scroll{overflow-x:auto}
+table.grid{width:100%;border-collapse:collapse;font-size:.88rem}
+table.grid th{text-align:left;font-family:var(--font-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400;padding:2px 4px}
+table.grid td{padding:2px 3px;border-bottom:1px dotted var(--line-faint);vertical-align:top}
+table.grid td.c{text-align:center}
+table.grid tbody tr:nth-child(even){background:var(--bar)}
+table.grid input[type=text],table.grid select{padding:3px 5px}
+table.grid input[type=number]{max-width:5em;padding:3px 5px}
+.addrow{margin-top:6px}
+.repeat-card{grid-column:auto}
+.repeat-card .mini{margin-top:8px}
+.side .field{margin-top:6px}
+.side .btn{margin-top:6px}
+.actions{margin-top:6px}
+
+@media print{
+  @page{size:A4 portrait;margin:11mm}
+  #site-nav,.side,.tabs,footer,.noprint,.fieldwarn{display:none!important}
+  .view{display:block}
+  body{padding:0;background:#fff;color:#000;font-size:9.5pt}
+  :root{--line:#000;--ink:#000;--muted:#444;--line-soft:#999;--line-faint:#ccc;--sheet:#fff;--ground:#fff;--bar:transparent;--accent:#000}
+  .top{display:none}
+  .sheet-grid{gap:6px 10px;margin-top:6px}
+  .section{padding:5px 7px;break-inside:avoid}
+  input,select,textarea{display:none!important}
+  .print-value{display:block;min-height:1.25em;border-bottom:1px solid #999;white-space:pre-wrap;font-family:var(--font-data);font-size:9pt}
+  .checkfield .print-value{border:0;min-height:0}
+  table.grid .print-value{border:0}
+  table.grid td{height:1.5em}
+  .attrgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .skillfield .print-value{border:0;min-height:0}
+  .attrfield .print-value{font-size:13pt}
+}
+</style>
+</head>
+<body>
+<div id="site-nav">
+  <a class="snav-brand" href="/">Jonathan Pay</a>
+  <nav class="snav-links" aria-label="Site">
+    <a href="/tools/">All Tools</a>
+    <a href="/tools/alien-worlds/">Survey</a>
+    <a href="/tools/alien-colony/">Colony Cycle</a>
+    <a href="/tools/alien-mission/">Mission Briefing</a>
+    <a href="/tools/alien-marine/">Marine Builder</a>
+    <a href="/tools/alien-sheets/" aria-current="page">Sheets</a>
+    <a href="https://jonathanpay.com/blog/">Blog</a>
+    <a href="https://jonathanpay.com/holistic-email-marketing/">HEM</a>
+    <a href="https://holisticemailacademy.com">HEA</a>
+  </nav>
+</div>
+
+<header class="top">
+  <div>
+    <div class="issued">Weyland-Yutani · Personnel and asset records</div>
+    <h1>Sheets</h1>
+    <p class="sub">Editable, printable sheets for characters, NPCs, ships, colonies and creatures. Bring a Marine in from Marine Builder, or a colony from Survey or Colony Cycle. An unofficial tool for <i>ALIEN: The Roleplaying Game</i>.</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Sheet types" id="types"></nav>
+</header>
+
+<div class="view">
+  <aside class="side">
+    <section class="card">
+      <h2>Sheets</h2>
+      <label class="field"><span>Saved sheets of this kind</span><select id="library" aria-label="Saved sheets"></select></label>
+      <div class="row actions"><button class="btn primary" type="button" id="new">New sheet</button><button class="btn quiet" type="button" id="duplicate">Copy</button></div>
+      <div class="row actions"><button class="mini" type="button" id="export">Export sheet</button><button class="mini" type="button" id="backup">Back up all</button><button class="mini" type="button" id="restore">Import</button><button class="mini" type="button" id="delete">Delete sheet</button></div>
+      <p class="note">Everything saves in this browser as you type. Back up to keep it safe or move it to another device.</p>
+      <p class="status" id="save-status" role="status"></p>
+    </section>
+    <section class="card">
+      <h2>At the table</h2>
+      <button class="btn primary" type="button" id="print">Print / Save PDF</button>
+      <p class="note">Prints the open sheet on A4, black on white. Use the print dialog to save a PDF.</p>
+    </section>
+    <section class="card" id="bring"></section>
+  </aside>
+  <main id="editor" class="main" aria-label="Sheet editor"></main>
+</div>
+
+<footer class="notice">
+  <p>An unofficial fan tool, not affiliated with, sponsored or endorsed by Free League Publishing (Fria Ligan AB) or 20th Century Studios. <i>ALIEN</i> and its names belong to their owners. No rules text, careers, talents, gear or creatures from the books are included: the page carries the attributes and skills, the field layout and the arithmetic, and what a sheet says is what you type or bring in from the other tools. What you save stays in this browser.</p>
+</footer>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<dialog id="confirm"><form method="dialog"><h2>Delete this sheet?</h2><p>This removes the open sheet from this browser. Export it first to keep a copy.</p><div class="row"><button class="btn quiet" value="cancel">Keep it</button><button class="btn" value="delete">Delete</button></div></form></dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
