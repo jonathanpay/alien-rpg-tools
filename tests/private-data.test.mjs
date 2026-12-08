@@ -21,6 +21,7 @@ const root = new URL('..', import.meta.url).pathname;
 const BOOK_FORMATS = [
   'alien-worlds-data',
   'alien-colony-data',
+  'alien-mission-data',
 ];
 
 /* A file whose name says it is invented, or is a worked example. Both are written
@@ -49,7 +50,7 @@ function templateLeaks(parsed) {
   for (const [id, table] of Object.entries(parsed.tables || {})) {
     const allowed = TEMPLATE_MACHINERY[id];
     for (const [i, row] of (table.rows || []).entries()) {
-      const text = ['n', 'd'].map(k => (typeof row[k] === 'string' ? row[k].trim() : '')).filter(Boolean);
+      const text = ['n', 'd', 'text', 'pay'].map(k => (typeof row[k] === 'string' ? row[k].trim() : '')).filter(Boolean);
       if (!text.length) continue;
       if (allowed && allowed(row)) continue;
       leaks.push(`${id} row ${i + 1}: ${JSON.stringify(text.join(' / ')).slice(0, 70)}`);

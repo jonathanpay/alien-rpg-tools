@@ -10,6 +10,7 @@ Built on the same pattern as `jonathanpay/coriolis-tools`: the page owns the mac
 |---|---|
 | `tools/alien-worlds/` | Survey. Rolls a star system, its main world and the colony on it, by the core rules or *Building Better Worlds*, line by line, with every modifier carried down the chain. Keeps a gazetteer of charted space. Saves surveys, copies them as Markdown, prints. |
 | `tools/alien-colony/` | Colony Cycle. Keeps a colony campaign in the *Building Better Worlds* style: the colony's six attributes, its command team and its initiatives, and the End of Cycle every six months of game time. Founds a colony from a Survey. |
+| `tools/alien-mission/` | Mission Briefing. Rolls a Colonial Marines mission the core rulebook's way (job, mission, objective, complications, reward, and a plot twist if you want one), set on a world from Survey or one you name. Then the debrief: downtime for the squad and for each Marine spending XP. |
 
 ### Survey
 
@@ -56,6 +57,20 @@ How initiatives are applied is a reading of the rules worth knowing:
 
 Colonies save in this browser as you go. Export and restore a backup from the side panel.
 
+### Mission Briefing
+
+Three tabs.
+
+- **Briefing.** An operation name (the page's own two-word list, or type one), the site, and the mission.
+  - **Site:** taken from a survey saved in Survey in the same browser, or named by hand. A survey's named results are copied in, so the briefing keeps them if the survey changes.
+  - **The mission:** the job, the mission type (with its write-up from the *Colonial Marines Operations Manual*, where the data file has it), the objective, the complications, the reward, and a plot twist if ticked.
+  - The job row sets how many complications to roll and the pay dice. Without a job table, choose 0–3 complications yourself.
+  - Every line can be rerolled or picked by hand. **Roll it all again** keeps the site, the squad and the notes.
+- **Debrief.** The squad roster. Marines not spending XP share one squad downtime event (2D6). Each Marine spending XP rolls a personal one (D6). A new briefing carries the squad over.
+- **Data.** Load the data file; download the blank template; see which tables it fills.
+
+Any table the data file leaves out still rolls, and shows the number and the page to read it on. Briefings save in this browser as you go, with backups from the side panel.
+
 ## Private data
 
 The tables and the gazetteer are book text. **They are never committed here, and the tool ships with none.** They live in the private `jonathanpay/alien-rpg` repository under `Tools Data/`, as `alien-worlds-data.private.json`, and are loaded in the browser, where they're held in that device's localStorage only. Colony Cycle's is `alien-colony-data.private.json` (format `alien-colony-data/1`), from the same folder: the development levels, the incident table, all 72 initiatives with their effects, and the Survey results that count as hazards. Nothing is fetched from the network.
@@ -64,6 +79,7 @@ The tables and the gazetteer are book text. **They are never committed here, and
 |---|---|---|
 | `tools/alien-worlds/` | `alien-worlds-data.private.json` | `alien-worlds-data/1` |
 | `tools/alien-colony/` | `alien-colony-data.private.json` | `alien-colony-data/1` |
+| `tools/alien-mission/` | `alien-mission-data.private.json` | `alien-mission-data/1` |
 
 `tools/alien-worlds/alien-worlds-template.json` is the empty skeleton: every table id, its dice, one row per possible result, and no words. It's committed on purpose. `model.js` builds it (`blankTemplate()`), and a test fails if the committed file and the model ever disagree.
 
@@ -103,8 +119,8 @@ The transcriptions in `alien-rpg` give the generator's structure from core ruleb
 
     node --test "tests/*.test.mjs"
 
-Node 22 or later, no dependencies. Machinery tests run against `tests/fixtures/alien-worlds.sample.json`, an invented pack: the dice, chaining, modifiers, D66 stepping, `use` and `rolls`, rerolls and picks, gaps, saved-survey validation and Markdown. The Building Better Worlds machinery, and all of Colony Cycle's (phases, officers, installations, closing and failing a Cycle, saved colonies), are tested against invented packs inside the test files.
+Node 22 or later, no dependencies. Machinery tests run against `tests/fixtures/alien-worlds.sample.json`, an invented pack: the dice, chaining, modifiers, D66 stepping, `use` and `rolls`, rerolls and picks, gaps, saved-survey validation and Markdown. The Building Better Worlds machinery, all of Colony Cycle's (phases, officers, installations, closing and failing a Cycle, saved colonies), and Mission Briefing's (job, pay, complications, picks, downtime, saved briefings, Markdown) are tested against invented packs inside the test files.
 
-Three tests read the real packs and skip without them; one founds a colony from a Survey and plays fifty Cycles. Point `ALIEN_DATA` at the folder, or keep an `alien-rpg` clone beside this one:
+Four tests read the real packs and skip without them. One founds a colony from a Survey and plays fifty Cycles; another briefs fifty missions on a surveyed world. Point `ALIEN_DATA` at the folder, or keep an `alien-rpg` clone beside this one:
 
     ALIEN_DATA="../alien-rpg/Tools Data" node --test "tests/*.test.mjs"
