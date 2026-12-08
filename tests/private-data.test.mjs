@@ -20,6 +20,7 @@ const root = new URL('..', import.meta.url).pathname;
 
 const BOOK_FORMATS = [
   'alien-worlds-data',
+  'alien-colony-data',
 ];
 
 /* A file whose name says it is invented, or is a worked example. Both are written
@@ -54,7 +55,8 @@ function templateLeaks(parsed) {
       leaks.push(`${id} row ${i + 1}: ${JSON.stringify(text.join(' / ')).slice(0, 70)}`);
     }
   }
-  if (Array.isArray(parsed.gazetteer) && parsed.gazetteer.length) leaks.push(`gazetteer: ${parsed.gazetteer.length} places`);
+  for (const list of ['gazetteer', 'initiatives', 'hazards'])
+    if (Array.isArray(parsed[list]) && parsed[list].length) leaks.push(`${list}: ${parsed[list].length} entries`);
   return leaks;
 }
 
