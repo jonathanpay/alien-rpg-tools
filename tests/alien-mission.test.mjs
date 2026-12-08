@@ -17,7 +17,8 @@ const RAW = { format: M.FORMAT, name: 'Invented mission tables', tables: {
   'mission.job': { dice: 'D66', rows: [
     { lo: 11, hi: 36, n: 'Easy', complications: 0, pay: '10+D6' },
     { lo: 41, hi: 56, n: 'Middling', complications: 2, pay: '20+2D6' },
-    { lo: 61, hi: 66, n: 'Grim', complications: 3, pay: '50' }
+    { lo: 61, hi: 64, n: 'Grim', complications: 3, pay: '50', rewards: 2 },
+    { lo: 65, hi: 66, n: 'Thankless', complications: 1, pay: '5+D6', rewards: 0 }
   ] },
   'mission.type': { dice: 'D66', rows: [
     { lo: 11, hi: 36, n: 'Stroll', d: 'Walk about.', text: 'A long write-up about walking.' },
@@ -71,6 +72,27 @@ test('the job sets the complications and the pay', () => {
   const again = M.runBriefing(PACK, b, fixed(6));
   assert.deepEqual(again.lines.map(l => l.raw), r.lines.map(l => l.raw));
   assert.equal(again.pay.total, r.pay.total);
+});
+
+test('the job sets how many times to roll for a reward: none, or several', () => {
+  const b = M.blankBriefing(fixed(1));
+  b.raw['mission.job'] = 62;
+  let r = M.runBriefing(PACK, b, fixed(2));
+  assert.equal(r.rewards, 2);
+  assert.ok(r.rewardsFromJob);
+  assert.deepEqual(r.lines.filter(l => l.id === 'mission.reward').map(l => [l.key, l.label]), [['mission.reward', 'Reward 1'], ['mission.reward.1', 'Reward 2']]);
+  b.raw['mission.job'] = 66;
+  r = M.runBriefing(PACK, b, fixed(2));
+  assert.equal(r.rewards, 0);
+  assert.equal(r.lines.filter(l => l.id === 'mission.reward').length, 0);
+  assert.match(M.toMarkdown(PACK, b, r), /- \*\*Reward:\*\* none beyond the pay/);
+  /* A job row that doesn't say, or no job table, still rolls once. */
+  b.raw['mission.job'] = 44;
+  assert.equal(M.runBriefing(PACK, b, fixed(2)).rewards, 1);
+  assert.equal(M.runBriefing(M.EMPTY, M.blankBriefing(fixed(1)), fixed(2)).rewards, 1);
+  /* The extra reward rolls survive a save. */
+  b.raw['mission.reward.1'] = 33;
+  assert.equal(M.readBriefing(JSON.parse(JSON.stringify(b))).raw['mission.reward.1'], 33);
 });
 
 test('without a job table the briefing chooses how many complications, and lines without a table show the page', () => {
@@ -197,7 +219,9 @@ test('the private mission pack loads cleanly and briefs a mission on a surveyed 
   assert.deepEqual(P.warnings, []);
   assert.equal(P.tables['mission.type'].rows.length, 14);
   for (const r of P.tables['mission.type'].rows) assert.ok(r.d && r.text.length > 200, r.n);
-  for (const id of ['mission.type', 'mission.twist']) for (const v of M.D66_VALUES) assert.ok(M.lookup(P, id, v), `${id} ${v}`);
+  assert.equal(P.tables['mission.job'].rows.length, 16);
+  for (const r of P.tables['mission.job'].rows) assert.ok(M.parsePay(r.pay) && r.complications != null && r.rewards != null, `job ${r.lo}`);
+  for (const id of ['mission.job', 'mission.type', 'mission.objective', 'mission.complication', 'mission.reward', 'mission.twist']) for (const v of M.D66_VALUES) assert.ok(M.lookup(P, id, v), `${id} ${v}`);
   for (let v = 2; v <= 12; v++) assert.ok(M.lookup(P, 'downtime.squad', v), `squad ${v}`);
   for (let v = 1; v <= 6; v++) assert.ok(M.lookup(P, 'downtime.personal', v), `personal ${v}`);
 
@@ -212,7 +236,10 @@ test('the private mission pack loads cleanly and briefs a mission on a surveyed 
   for (let i = 0; i < 50; i++) {
     M.rerollAll(b); M.rerollDebrief(b);
     const r = M.runBriefing(P, b);
-    assert.ok(r.lines.find(l => l.id === 'mission.type').row);
+    for (const l of r.lines) assert.ok(l.row, `${l.label} ${l.raw}`);
+    assert.equal(r.lines.filter(l => l.id === 'mission.complication').length, r.lines[0].row.complications);
+    assert.equal(r.lines.filter(l => l.id === 'mission.reward').length, r.lines[0].row.rewards);
+    assert.ok(r.pay && r.pay.total >= 20);
     assert.ok(r.lines.find(l => l.id === 'mission.twist').row);
     assert.ok(r.debrief.squad.row && r.debrief.personal[0].row);
     assert.ok(M.toMarkdown(P, b, r).includes(b.site.name));

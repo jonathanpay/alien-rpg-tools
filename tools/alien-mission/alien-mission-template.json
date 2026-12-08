@@ -1,7 +1,7 @@
 {
  "format": "alien-mission-data/1",
  "name": "My ALIEN mission tables",
- "note": "Fill in n (the result as your book names it) and d (a line more) from your own books, with lo and hi the range of the roll each row covers. mission.type rows can carry text, the longer write-up. mission.job rows carry complications (how many to roll, 0–3) and pay (the base reward in thousands of UA dollars, e.g. \"20+D6\"). A table left with no named rows is skipped: the page shows the roll and the page to read it on.",
+ "note": "Fill in n (the result as your book names it) and d (a line more) from your own books, with lo and hi the range of the roll each row covers. mission.type rows can carry text, the longer write-up. mission.job rows carry complications (how many to roll, 0–3) and pay (the base reward in thousands of UA dollars, e.g. \"20+D6\") and rewards (how many times to roll on the reward table, 0–3). A table left with no named rows is skipped: the page shows the roll and the page to read it on.",
  "tables": {
   "mission.job": {
    "dice": "D66",
@@ -13,7 +13,8 @@
      "n": "",
      "d": "",
      "complications": 0,
-     "pay": ""
+     "pay": "",
+     "rewards": 1
     },
     {
      "lo": 0,
@@ -21,7 +22,8 @@
      "n": "",
      "d": "",
      "complications": 0,
-     "pay": ""
+     "pay": "",
+     "rewards": 1
     },
     {
      "lo": 0,
@@ -29,7 +31,8 @@
      "n": "",
      "d": "",
      "complications": 0,
-     "pay": ""
+     "pay": "",
+     "rewards": 1
     },
     {
      "lo": 0,
@@ -37,7 +40,8 @@
      "n": "",
      "d": "",
      "complications": 0,
-     "pay": ""
+     "pay": "",
+     "rewards": 1
     },
     {
      "lo": 0,
@@ -45,7 +49,8 @@
      "n": "",
      "d": "",
      "complications": 0,
-     "pay": ""
+     "pay": "",
+     "rewards": 1
     },
     {
      "lo": 0,
@@ -53,7 +58,98 @@
      "n": "",
      "d": "",
      "complications": 0,
-     "pay": ""
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": "",
+     "complications": 0,
+     "pay": "",
+     "rewards": 1
     }
    ]
   },
@@ -165,12 +261,6 @@
    "dice": "D66",
    "source": "ALIEN core rulebook, p.346",
    "rows": [
-    {
-     "lo": 0,
-     "hi": 0,
-     "n": "",
-     "d": ""
-    },
     {
      "lo": 0,
      "hi": 0,

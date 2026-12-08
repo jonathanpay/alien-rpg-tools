@@ -108,7 +108,7 @@ The tables and the gazetteer are book text. **They are never committed here, and
 The transcriptions in `alien-rpg` give the generator's structure from core rulebook chapter 12 — the tables, their order, most of their dice, and the base counts of a system's bodies (gas giants D6−1, terrestrial D6, ice D6+1, belts D6−3) — but not the table entries. So:
 
 - Tables are one row per result. Where the book gives a result a range, type it into each row of the range or merge the rows by editing `lo` and `hi`.
-- Five tables are marked **provisional**, because the transcriptions don't confirm their dice: gas giant features, asteroid belt features, colony size, orbital components and colony allegiance. The Data tab flags them. A pack can set any table's dice, and the page rolls what the pack says.
+- Three tables are marked **provisional**, because the transcriptions don't confirm their dice: star type (the book lists six types but gives no roll), colony size and orbital components. The Data tab flags them. A pack can set any table's dice, and the page rolls what the pack says.
 - The modifiers between tables — what a star type does to the counts, what size does to atmosphere — aren't in the transcriptions either. Each row can carry them as machinery:
 
 ```json

@@ -5,7 +5,8 @@
  "tables": {
   "star.type": {
    "dice": "D6",
-   "ref": "Core rulebook ch. 12, p.330",
+   "ref": "Core rulebook ch. 12, pp.330, 340",
+   "provisional": true,
    "rows": [
     {
      "lo": 1,
@@ -42,7 +43,6 @@
   "system.gasGiant": {
    "dice": "D6",
    "ref": "Core rulebook ch. 12, p.340",
-   "provisional": true,
    "rows": [
     {
      "lo": 1,
@@ -79,7 +79,6 @@
   "system.belt": {
    "dice": "D6",
    "ref": "Core rulebook ch. 12, p.340",
-   "provisional": true,
    "rows": [
     {
      "lo": 1,
@@ -115,7 +114,7 @@
   },
   "world.size": {
    "dice": "2D6",
-   "ref": "Core rulebook ch. 12, pp.331–337",
+   "ref": "Core rulebook ch. 12, p.332",
    "rows": [
     {
      "lo": 2,
@@ -176,7 +175,7 @@
   },
   "world.atmosphere": {
    "dice": "2D6",
-   "ref": "Core rulebook ch. 12, pp.331–337",
+   "ref": "Core rulebook ch. 12, pp.332–333",
    "rows": [
     {
      "lo": 2,
@@ -1076,20 +1075,9 @@
    ]
   },
   "colony.allegiance": {
-   "dice": "D6",
-   "ref": "Core rulebook ch. 12, pp.337–339",
-   "provisional": true,
+   "dice": "3D6",
+   "ref": "Core rulebook ch. 12, p.338",
    "rows": [
-    {
-     "lo": 1,
-     "hi": 1,
-     "n": ""
-    },
-    {
-     "lo": 2,
-     "hi": 2,
-     "n": ""
-    },
     {
      "lo": 3,
      "hi": 3,
@@ -1109,12 +1097,72 @@
      "lo": 6,
      "hi": 6,
      "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 17,
+     "hi": 17,
+     "n": ""
+    },
+    {
+     "lo": 18,
+     "hi": 18,
+     "n": ""
     }
    ]
   },
   "colony.hook": {
    "dice": "D66",
-   "ref": "Core rulebook ch. 12, pp.337–339",
+   "ref": "Core rulebook ch. 12, p.339",
    "rows": [
     {
      "lo": 11,

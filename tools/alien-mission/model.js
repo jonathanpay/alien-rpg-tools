@@ -14,7 +14,7 @@
 export const FORMAT = "alien-mission-data/1";
 export const SAVE_FORMAT = "alien-mission/1";
 export const BACKUP_FORMAT = "alien-mission-backup/1";
-export const LIMITS = { text: 200, desc: 4000, briefings: 200, roster: 12, complications: 3, site: 30 };
+export const LIMITS = { text: 200, desc: 4000, briefings: 200, roster: 12, complications: 3, rewards: 3, site: 30 };
 
 const CRB = "ALIEN core rulebook";
 const CMOM = "Colonial Marines Operations Manual";
@@ -61,19 +61,19 @@ const SAFE_KEY = k => typeof k === "string" && /^[A-Za-z0-9_.-]{1,60}$/.test(k) 
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
 /* Row counts for the blank template: how many rows each table has in print, so the skeleton has room for them. */
-const TEMPLATE_ROWS = { "mission.job": 6, "mission.type": 14, "mission.objective": 13, "mission.complication": 14, "mission.reward": 6, "mission.twist": 9, "downtime.squad": 9, "downtime.personal": 6 };
+const TEMPLATE_ROWS = { "mission.job": 16, "mission.type": 14, "mission.objective": 12, "mission.complication": 14, "mission.reward": 6, "mission.twist": 9, "downtime.squad": 9, "downtime.personal": 6 };
 
 export function blankTemplate() {
   const tables = {};
   for (const [id, t] of Object.entries(TABLES)) {
-    const row = id === "mission.job" ? { lo: 0, hi: 0, n: "", d: "", complications: 0, pay: "" } : id === "mission.type" ? { lo: 0, hi: 0, n: "", d: "", text: "" } : { lo: 0, hi: 0, n: "", d: "" };
+    const row = id === "mission.job" ? { lo: 0, hi: 0, n: "", d: "", complications: 0, pay: "", rewards: 1 } : id === "mission.type" ? { lo: 0, hi: 0, n: "", d: "", text: "" } : { lo: 0, hi: 0, n: "", d: "" };
     tables[id] = { dice: t.dice, source: t.ref, rows: Array.from({ length: TEMPLATE_ROWS[id] }, () => ({ ...row })) };
   }
   return {
     format: FORMAT,
     name: "My ALIEN mission tables",
     note: "Fill in n (the result as your book names it) and d (a line more) from your own books, with lo and hi the range of the roll each row covers. "
-      + "mission.type rows can carry text, the longer write-up. mission.job rows carry complications (how many to roll, 0–3) and pay (the base reward in thousands of UA dollars, e.g. \"20+D6\"). "
+      + "mission.type rows can carry text, the longer write-up. mission.job rows carry complications (how many to roll, 0–3) and pay (the base reward in thousands of UA dollars, e.g. \"20+D6\") and rewards (how many times to roll on the reward table, 0–3). "
       + "A table left with no named rows is skipped: the page shows the roll and the page to read it on.",
     tables
   };
@@ -99,6 +99,8 @@ export function readPack(x) {
         row.complications = c == null ? null : Math.max(0, Math.min(LIMITS.complications, c));
         row.pay = parsePay(r.pay) ? str(r.pay, 20) : "";
         if (r.pay && !row.pay) warnings.push(`${id}: "${n}" has pay "${r.pay}" the page can't roll.`);
+        const w = int(r.rewards);
+        row.rewards = w == null ? null : Math.max(0, Math.min(LIMITS.rewards, w));
       }
       rows.push(row);
     }
@@ -130,7 +132,7 @@ export function blankBriefing(rng = Math.random) {
   };
 }
 
-const ROLL_KEY = /^(mission\.(job|type|objective|reward|twist)|mission\.complication\.[0-2]|pay\.\d|squad|personal\.[A-Za-z0-9_-]{1,20})$/;
+const ROLL_KEY = /^(mission\.(job|type|objective|reward|twist)|mission\.complication\.[0-2]|mission\.reward\.[1-2]|pay\.\d|squad|personal\.[A-Za-z0-9_-]{1,20})$/;
 
 export function readBriefing(x) {
   if (!x || typeof x !== "object" || x.format !== SAVE_FORMAT) return null;
@@ -173,8 +175,14 @@ export function runBriefing(P, b, rng = Math.random) {
   const complications = [];
   for (let i = 0; i < count; i++) { const l = line(P, b, `mission.complication.${i}`, "mission.complication", rng); l.label = count > 1 ? `Complication ${i + 1}` : "Complication"; complications.push(l); }
   lines.push(...complications);
-  const reward = line(P, b, "mission.reward", "mission.reward", rng);
-  lines.push(reward);
+  /* The job row says how many reward rolls the job brings, beyond the pay; without one, a single roll. */
+  const rewardsFromJob = !!(job.row && job.row.rewards != null);
+  const rewards = rewardsFromJob ? job.row.rewards : 1;
+  for (let i = 0; i < rewards; i++) {
+    const l = line(P, b, i ? `mission.reward.${i}` : "mission.reward", "mission.reward", rng);
+    if (rewards > 1) l.label = `Reward ${i + 1}`;
+    lines.push(l);
+  }
   let pay = null;
   const spec = job.row && parsePay(job.row.pay);
   if (spec) {
@@ -183,7 +191,7 @@ export function runBriefing(P, b, rng = Math.random) {
     pay = { formula: job.row.pay, base: spec.base, dice, total: spec.base + dice.reduce((a, v) => a + v, 0) };
   }
   if (b.twist) lines.push(line(P, b, "mission.twist", "mission.twist", rng));
-  return { lines, count, countFromJob: fromJob, pay, debrief: runDebrief(P, b, rng) };
+  return { lines, count, countFromJob: fromJob, rewards, rewardsFromJob, pay, debrief: runDebrief(P, b, rng) };
 }
 
 /* Downtime after the mission. Every Marine not spending XP takes part in one squad event (2D6); each Marine
@@ -259,7 +267,8 @@ export function toMarkdown(P, b, run) {
     L.push(`- **${l.label}:** ${show(l)}${l.row && l.row.d ? ` — ${l.row.d}` : ""}`);
     if (l.id === "mission.type" && l.row && l.row.text) L.push("", `  ${l.row.text}`, "");
   }
-  if (!run.countFromJob && !run.count) L.push("- **Complications:** none");
+  if (!run.count) L.push("- **Complications:** none");
+  if (!run.rewards) L.push("- **Reward:** none beyond the pay");
   if (run.pay) L.push(`- **Pay:** ${run.pay.total},000 UA$ (${run.pay.formula}: ${[run.pay.base, ...run.pay.dice].filter((v, i) => i || v).join(" + ")})`);
   const db = run.debrief;
   if (db.squad || db.personal.length) {
