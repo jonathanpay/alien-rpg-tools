@@ -104,6 +104,19 @@ textarea{resize:vertical;min-height:70px}
 .count{border:1px solid var(--line-soft);padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .count b{font-family:var(--font-data);font-size:1.3rem;font-weight:500;color:var(--line)}
 .count span{font-family:var(--font-data);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.regions{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}
+.regions th,.regions td{text-align:left;vertical-align:top;padding:5px 6px;border-bottom:1px dotted var(--line-faint)}
+.regions thead th{font-family:var(--font-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.regions tbody th{font-weight:500;white-space:nowrap}
+.regions tbody tr:nth-child(even){background:var(--bar)}
+.regions tr.settled th{color:var(--line)}
+.regions td>span:first-child{display:block}
+.regions .roll{display:inline;font-family:var(--font-data);font-size:.68rem;color:var(--muted)}
+.regions .mini{margin-left:4px;padding:0 6px}
+.regions .chip{margin-left:6px}
+@media (max-width:560px){.regions .roll{display:none}}
+.tablelist tr.group th{text-align:left;padding-top:14px;font-family:var(--font-data);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.print-only{display:none}
 .summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 16px;margin:4px 0 10px;padding:8px 0;border-block:1px dashed var(--line-soft)}
 .summary div{display:flex;flex-direction:column}
 .summary span{font-family:var(--font-data);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -147,7 +160,7 @@ pre.code{font-family:var(--font-data);font-size:.78rem;background:var(--ground);
 
 footer.notice{margin-top:24px;padding-top:10px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:var(--step--1);max-width:80ch}
 footer.notice a{color:inherit}
-@media print{#site-nav,.tabs,.side,.ctl,footer,.nodata,.noprint{display:none!important}.view{display:block}body{padding:0;background:#fff;color:#000}.card{border-color:#999;break-inside:avoid}.readout{background:none}}
+@media print{.print-only{display:block}.regions .mini{display:none}#site-nav,.tabs,.side,.ctl,footer,.nodata,.noprint{display:none!important}.view{display:block}body{padding:0;background:#fff;color:#000}.card{border-color:#999;break-inside:avoid}.readout{background:none}}
 </style>
 </head>
 <body>
@@ -181,10 +194,11 @@ footer.notice a{color:inherit}
   <aside class="side">
     <div class="card stack">
       <h2>This survey</h2>
+      <label class="field"><span>Rules</span><select id="sv-rules"><option value="bbw">Building Better Worlds</option><option value="core">Core rulebook</option></select></label>
       <div class="row"><label class="field"><span>System</span><input type="text" id="sv-name" placeholder="KJ-331"></label><button class="mini" type="button" id="sv-designate" title="Give it a catalogue designation">Designate</button></div>
       <label class="field"><span>Main world</span><input type="text" id="sv-world" placeholder="Lebanon II"></label>
       <label class="check"><input type="checkbox" id="sv-colony" checked> A colony on the main world</label>
-      <label class="field"><span>Scenario hooks</span><input type="number" id="sv-hooks" min="0" max="6" value="1"></label>
+      <label class="field" id="sv-hooks-field"><span>Scenario hooks</span><input type="number" id="sv-hooks" min="0" max="6" value="1"></label>
       <label class="field"><span>Notes</span><textarea id="sv-notes" placeholder="What the survey team found, what Mother isn't saying."></textarea></label>
       <div class="row">
         <button class="btn primary" type="button" id="sv-new">New survey</button>

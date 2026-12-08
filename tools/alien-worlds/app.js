@@ -62,7 +62,7 @@ function stepLine(part, label, s) {
   const d = M.describeStep(s);
   const val = h("div", { class: "val" },
     s.name ? h("b", { text: d.result }) : h("span", { class: "lookup", text: d.result }),
-    h("span", { class: "roll" }, s.picked ? "picked" : `${s.dice} ${s.raw}`, !s.picked && s.dm ? h("span", { class: "dm", text: ` ${s.dm > 0 ? "+" : "−"}${Math.abs(s.dm)} → ${s.value}` }) : null),
+    h("span", { class: "roll" }, s.picked ? "picked" : `${s.dice} ${s.raw}`, !s.picked && s.dm ? h("span", { class: "dm", text: M.forced(s) ? " · set by an earlier result" : ` ${s.dm > 0 ? "+" : "−"}${Math.abs(s.dm)}${M.META[s.table] && M.META[s.table].tens ? " tens" : ""} → ${s.value}` }) : null),
     s.table !== s.asked ? h("span", { class: "chip", text: `via ${s.label}` }) : null,
     d.desc ? h("span", { class: "d", text: d.desc }) : null);
   const ctl = h("div", { class: "ctl" });
@@ -79,19 +79,21 @@ function stepLine(part, label, s) {
 }
 
 function countBox(key, c) {
+  key = c.key || key;
   return h("div", { class: "count" },
     h("div", {}, h("b", { text: String(c.value) }), h("span", { text: c.label }), h("span", { text: `${c.dice}${c.dm ? (c.dm > 0 ? " +" : " −") + Math.abs(c.dm) : ""} · ${c.raw}` })),
-    h("button", { class: "mini", type: "button", text: "↻", title: `Reroll ${c.label.toLowerCase()}`, "aria-label": `Reroll ${c.label.toLowerCase()}`, onclick: () => { M.reroll(SV.state.system, key); rerun(); } }));
+    h("button", { class: "mini", type: "button", text: "↻", title: `Reroll ${c.label.toLowerCase()}`, "aria-label": `Reroll ${c.label.toLowerCase()}`, onclick: () => { M.reroll(SV.state[key.startsWith("attr.") ? "colony" : "system"], key); rerun(); } }));
 }
 
 function chart(run) {
   const bodies = run.bodies;
   const W = 960, H = 150, x0 = 90, step = Math.min(110, (W - x0 - 40) / Math.max(1, bodies.length));
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `The system out from its star: ${bodies.map(b => b.kind === "main" ? "the main world" : b.kind).join(", ")}.` });
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": `The system out from its star: ${bodies.map(b => b.kind === "main" ? "the main world" : b.host ? "a gas giant with the main world as its moon" : b.kind).join(", ")}.` });
   sv("circle", { cx: 0, cy: H / 2, r: 70, class: "glow" }, svg);
   sv("circle", { cx: 0, cy: H / 2, r: 46, class: "star" }, svg);
   const star = run.system.star;
-  const t = sv("text", { x: 52, y: 20 }, svg); t.textContent = star.name || `Star · ${star.value}`;
+  const t = sv("text", { x: 52, y: 20 }, svg);
+  t.textContent = run.system.stars && run.system.stars.length > 1 ? `${run.system.stars.length} stars · orbiting ${star.name || star.value}` : star.name || `Star · ${star.value}`;
   bodies.forEach((b, i) => {
     const x = x0 + step * (i + 0.5), y = H / 2;
     sv("path", { d: `M ${x} 24 Q ${x + 14} ${y} ${x} ${H - 24}`, class: "orbit" }, svg);
@@ -99,14 +101,16 @@ function chart(run) {
     else {
       const r = b.kind === "gas" ? 17 : b.kind === "ice" ? 7 : b.kind === "main" ? 9 : 7;
       sv("circle", { cx: x + 7, cy: y, r, class: `body ${b.kind}` }, svg);
+      if (b.host) sv("circle", { cx: x + 30, cy: y - 22, r: 5, class: "body main" }, svg);
     }
-    const lbl = sv("text", { x: x + 7, y: H - 6, "text-anchor": "middle", class: b.kind === "main" ? "lbl-main" : "" }, svg);
-    lbl.textContent = b.kind === "main" ? (SV.world || "Main") : b.roman;
+    const lbl = sv("text", { x: x + 7, y: H - 6, "text-anchor": "middle", class: b.kind === "main" || b.host ? "lbl-main" : "" }, svg);
+    lbl.textContent = b.kind === "main" ? (SV.world || "Main") : b.host ? `${b.roman} · ${SV.world || "main"}` : b.roman;
   });
   return svg;
 }
 
 function drawSurvey() {
+  if (RUN.rules === "bbw") return drawBBW();
   const root = $("#survey"); root.replaceChildren();
   const run = RUN, sys = run.system;
   const title = SV.name || "Unnamed system";
@@ -157,9 +161,93 @@ function drawSurvey() {
   if (SV.notes) root.append(h("div", { class: "card prose" }, h("div", { class: "eyebrow", text: "Notes" }), paras(SV.notes)));
 }
 
+
+/* ---------- Building Better Worlds view ---------- */
+
+function regionTable(run) {
+  const w = run.world, col = run.colony;
+  const cell = (s, part = "world") => h("td", {},
+    h("span", { class: s.name ? "" : "lookup", text: M.describeStep(s).result }),
+    h("span", { class: "roll", text: ` ${s.dice} ${s.raw}${s.dm ? ` ${s.dm > 0 ? "+" : "−"}${Math.abs(s.dm)} tens → ${s.value}` : ""}` }),
+    h("button", { class: "mini", type: "button", text: "↻", title: `Reroll ${s.label.toLowerCase()}`, "aria-label": `Reroll ${s.label.toLowerCase()}`, onclick: () => { M.reroll(SV.state[part], s.key); rerun(); } }));
+  return h("table", { class: "regions" },
+    h("thead", {}, h("tr", {}, ["Region", "Terrain", "Resource potential"].map(t => h("th", { scope: "col", text: t })))),
+    h("tbody", {}, w.regions.map((r, i) => h("tr", { class: col && col.region === i ? "settled" : "" },
+      h("th", { scope: "row" }, r.name, col && col.region === i ? h("span", { class: "chip", text: "colony" }) : null),
+      cell(r.terrain), cell(r.resource)))));
+}
+
+function drawBBW() {
+  const root = $("#survey"); root.replaceChildren();
+  const run = RUN, sys = run.system, w = run.world;
+  root.append(h("div", { class: "card" },
+    h("div", { class: "eyebrow", text: "System chart · Building Better Worlds" }),
+    h("h2", { text: SV.name || "Unnamed system" }),
+    chart(run),
+    h("p", { class: "note", text: "Bodies in order out from the star. The planet's position places the main world; the rest are this page's sketch, so move them as your story needs." })));
+
+  root.append(h("div", { class: "card" },
+    h("div", { class: "eyebrow", text: "Star system" }),
+    h("div", { class: "readout" },
+      stepLine("system", "Stars", sys.count),
+      sys.stars.map((s, i) => stepLine("system", sys.stars.length > 1 ? `Star ${i + 1}${i === sys.orbits ? " · orbited" : ""}` : "Star", s))),
+    sys.stars.length > 1 ? h("div", { class: "row noprint", style: "margin-top:6px" },
+      h("span", { class: "small muted", text: "Only the orbited star's type moves the composition." }),
+      h("button", { class: "mini", type: "button", text: "Reroll which star", onclick: () => { M.reroll(SV.state.system, "bbw.orbits"); rerun(); } })) : null,
+    h("div", { class: "counts" }, Object.entries(sys.counts).map(([k, c]) => countBox(k, c)))));
+
+  const by = Object.fromEntries(w.steps.map(s => [s.key, s]));
+  const nm = s => s ? s.name || `${s.value} (${s.label})` : "";
+  root.append(h("div", { class: "card" },
+    h("div", { class: "eyebrow", text: "Planet" }),
+    h("h2", { text: SV.world || "Main world" }),
+    h("div", { class: "summary" },
+      h("div", {}, h("span", { text: "Position" }), h("b", { text: nm(by["bbw.world.position"]) })),
+      h("div", {}, h("span", { text: "Atmosphere · climate" }), h("b", { text: `${nm(by["bbw.world.atmosphere"])} · ${nm(by["bbw.world.climate"])}` })),
+      h("div", {}, h("span", { text: "Hydrosphere" }), h("b", { text: nm(by["bbw.world.hydrosphere"]) })),
+      h("div", {}, h("span", { text: "Personality" }), h("b", { text: nm(w.personality) }))),
+    h("div", { class: "readout" },
+      w.steps.map(s => stepLine("world", s.label, s)),
+      stepLine("world", "Personality", w.personality)),
+    h("h3", { text: "Regions" }),
+    regionTable(run),
+    h("p", { class: "note", text: "Each region's terrain moves its own resource roll on the tens die. The planet's life, water, cold and air move every terrain roll." })));
+
+  if (run.colony) {
+    const c = run.colony;
+    const regionSel = h("select", { id: "bbw-region", onchange: e => { SV.region = e.target.value === "" ? null : Number(e.target.value); rerun(); } },
+      h("option", { value: "", text: `Best resources (${M.REGIONS[M.bestRegion(w)]})` }),
+      M.REGIONS.map((r, i) => h("option", { value: String(i), text: `${r} — ${w.regions[i].resource.name || w.regions[i].resource.value}` })));
+    regionSel.value = SV.region == null ? "" : String(SV.region);
+    const dev = c.development;
+    root.append(h("div", { class: "card" },
+      h("div", { class: "eyebrow", text: "Colony" }),
+      h("h2", { text: SV.world ? `Colony on ${SV.world}` : "Colony" }),
+      h("div", { class: "summary" },
+        h("div", {}, h("span", { text: "Development level" }), h("b", { text: dev.name || `Total ${dev.total}` })),
+        h("div", {}, h("span", { text: "Attribute total" }), h("b", { text: String(dev.total) })),
+        dev.desc ? h("div", {}, h("span", { text: "Initiatives per cycle" }), h("b", { text: dev.desc })) : null),
+      h("div", { class: "readout" },
+        stepLine("colony", "Sponsors", c.sponsors),
+        c.sponsorList.map((s, i) => stepLine("colony", c.sponsorList.length > 1 ? `Sponsor ${i + 1}` : "Sponsor", s)),
+        stepLine("colony", "Mission", c.mission)),
+      h("label", { class: "field noprint", style: "margin:10px 0 4px" }, h("span", { text: "Settled region" }), regionSel),
+      h("p", { class: "small print-only", text: `Settled region: ${M.REGIONS[c.region]}` }),
+      h("div", { class: "counts" }, c.attrs.map(a => countBox(a.key, {
+        key: a.key, label: M.cap(a.name), value: a.value, raw: a.raw, dm: a.dm, dice: "D3+1"
+      }), )),
+      h("p", { class: "note", text: "Each attribute is D3+1, moved by the mission and the settled region's resource potential, and never below 1. The command team, initiatives and the colony cycle come next." })));
+  }
+  if (SV.notes) root.append(h("div", { class: "card prose" }, h("div", { class: "eyebrow", text: "Notes" }), paras(SV.notes)));
+}
+
 function bindSurveyForm() {
-  const f = { name: $("#sv-name"), world: $("#sv-world"), colony: $("#sv-colony"), hooks: $("#sv-hooks"), notes: $("#sv-notes") };
-  const fill = () => { f.name.value = SV.name; f.world.value = SV.world; f.colony.checked = SV.colony; f.hooks.value = SV.hooks; f.notes.value = SV.notes; };
+  const f = { rules: $("#sv-rules"), name: $("#sv-name"), world: $("#sv-world"), colony: $("#sv-colony"), hooks: $("#sv-hooks"), notes: $("#sv-notes") };
+  const fill = () => {
+    f.rules.value = SV.rules; f.name.value = SV.name; f.world.value = SV.world; f.colony.checked = SV.colony; f.hooks.value = SV.hooks; f.notes.value = SV.notes;
+    $("#sv-hooks-field").hidden = SV.rules === "bbw";
+  };
+  f.rules.addEventListener("change", () => { SV.rules = f.rules.value === "core" ? "core" : "bbw"; fill(); rerun(); });
   fill();
   f.name.addEventListener("input", () => { SV.name = f.name.value.slice(0, 120); persist(); drawSurvey(); });
   f.world.addEventListener("input", () => { SV.world = f.world.value.slice(0, 120); persist(); drawSurvey(); });
@@ -168,7 +256,7 @@ function bindSurveyForm() {
   f.notes.addEventListener("input", () => { SV.notes = f.notes.value.slice(0, 8000); persist(); drawSurvey(); });
   $("#sv-designate").addEventListener("click", () => { SV.name = M.designation(); f.name.value = SV.name; persist(); drawSurvey(); });
   $("#sv-new").addEventListener("click", () => {
-    const keep = { colony: SV.colony, hooks: SV.hooks };
+    const keep = { colony: SV.colony, hooks: SV.hooks, rules: SV.rules };
     SV = Object.assign(M.blankSurvey(), keep); fill(); rerun(); status("#sv-status", "New survey rolled.");
   });
   $("#sv-save").addEventListener("click", () => {
@@ -222,7 +310,7 @@ function drawGazetteer() {
     h("div", { class: "row noprint", style: "margin-top:10px" },
       h("button", { class: "btn quiet", type: "button", text: "Copy as Markdown", onclick: () => copy(M.placeMarkdown(p), "#gz-status") }),
       h("button", { class: "btn quiet", type: "button", text: "Survey a system like it", title: "Start a new survey named after this place", onclick: () => {
-        SV = Object.assign(M.blankSurvey(), { colony: SV.colony, hooks: SV.hooks, name: p.system || p.name, world: p.system ? p.name : "", notes: `Modelled on ${p.name} (${p.source}).` });
+        SV = Object.assign(M.blankSurvey(), { colony: SV.colony, hooks: SV.hooks, rules: SV.rules, name: p.system || p.name, world: p.system ? p.name : "", notes: `Modelled on ${p.name} (${p.source}).` });
         fillForm(); rerun(); show("survey");
       } })),
     h("p", { class: "status", id: "gz-status", role: "status" })));
@@ -239,7 +327,7 @@ function drawSaved() {
     const world = run.world.steps.map(s => s.name || "").filter(Boolean).slice(0, 3).join(" · ");
     root.append(h("div", { class: "entry" },
       h("h3", { text: x.name || "Unnamed system" }),
-      h("div", { class: "small muted", text: [x.world, world, x.saved ? `saved ${x.saved.slice(0, 10)}` : ""].filter(Boolean).join(" — ") }),
+      h("div", { class: "small muted", text: [M.RULES[x.rules], x.world, world, x.saved ? `saved ${x.saved.slice(0, 10)}` : ""].filter(Boolean).join(" — ") }),
       h("div", { class: "row", style: "margin-top:8px" },
         h("button", { class: "mini", type: "button", text: "Open", onclick: () => { SV = x; fillForm(); rerun(); show("survey"); } }),
         h("button", { class: "mini", type: "button", text: "Copy as Markdown", onclick: () => copy(M.toMarkdown(x, run), "#saved-status") }),
@@ -296,20 +384,27 @@ function drawData() {
 
   if (PACK && PACK.warnings.length) main.append(h("div", { class: "warn" }, h("b", { text: "The file loaded, with these notes:" }), h("ul", {}, PACK.warnings.slice(0, 40).map(w => h("li", { text: w })))));
 
-  const rows = Object.entries(M.META).map(([id, m]) => {
+  let lastSection = "";
+  const rows = Object.entries(M.META).flatMap(([id, m]) => {
     const t = T[id];
+    const head = m.section !== lastSection ? h("tr", { class: "group" }, h("th", { colspan: "4", scope: "colgroup", text: M.SECTIONS[m.section] || m.section })) : null;
+    lastSection = m.section;
+    return [head, row(id, m, t)].filter(Boolean);
+  });
+  function row(id, m, t) {
     const filled = t ? t.rows.filter(r => r.n).length : 0;
     return h("tr", {},
       h("td", {}, h("b", { text: m.label }), h("br"), h("code", { text: id })),
-      h("td", { text: t ? t.dice : m.dice }),
+      h("td", { text: (t ? t.dice : m.dice) === "total" ? "by total" : t ? t.dice : m.dice }),
       h("td", { class: t ? "ok" : "miss", text: t ? `${filled} of ${t.rows.length} rows` : "not supplied" }),
       h("td", { class: "small" }, m.ref, m.provisional ? h("span", {}, " ", h("span", { class: "chip hot", text: "check dice", title: "The transcriptions don't confirm this table's dice. Set them to match your book." })) : null));
-  });
+  }
   main.append(h("div", { class: "card" },
     h("h2", { text: "Tables" }),
     h("table", { class: "tablelist" }, h("thead", {}, h("tr", {}, ["Table", "Dice", "Your file", "Look it up"].map(t => h("th", { text: t })))), h("tbody", {}, rows)),
     h("h3", { text: "Base counts the page rolls" }),
-    h("p", { class: "small", text: Object.values(M.COUNTS).map(c => `${c.label} ${c.dice}${c.plus ? (c.plus > 0 ? "+" : "") + c.plus : ""}`).join(" · ") + ". The star type's row moves them with a mod on count.gas, count.terrestrial, count.ice or count.belt." })));
+    h("p", { class: "small", text: Object.values(M.COUNTS).map(c => `${c.label} ${c.dice}${c.plus ? (c.plus > 0 ? "+" : "") + c.plus : ""}`).join(" · ") + ". The star type's row moves them with a mod on count.gas, count.terrestrial, count.ice or count.belt." }),
+    h("p", { class: "small", text: "Building Better Worlds: " + Object.values(M.BBW_COUNTS).map(c => `${c.label} ${c.dice}${c.plus ? (c.plus > 0 ? "+" : "") + c.plus : ""}`).join(" · ") + `, and +${M.BELTS_WITHOUT_GIANTS} belts when there are no gas giants. Only the orbited star's row moves them.` })));
 
   main.append(h("div", { class: "card prose" },
     h("h2", { text: "How the file works" }),

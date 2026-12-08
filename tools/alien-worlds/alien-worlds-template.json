@@ -1,7 +1,7 @@
 {
  "format": "alien-worlds-data/1",
  "name": "My ALIEN tables",
- "note": "Fill in n (the result as your book names it) for each row, and d for a longer note if you want one. Rows are one per result, so a result the book gives a range to is typed into each row of that range, or the rows are merged by setting lo and hi. A table marked provisional has dice the page could not confirm from the transcriptions: change its dice and rows to match your book. Optional machinery on any row: mod (modifiers passed to later tables, e.g. {\"world.atmosphere\": -1} or {\"count.gas\": 1}), use (roll another table in place of one, e.g. {\"world.terrain\": \"world.terrainIce\"}), and rolls (how many times a colony table is rolled, e.g. {\"colony.faction\": \"D3\"}). A table whose results are all blank is ignored, so you can do one table at a time.",
+ "note": "Fill in n (the result as your book names it) for each row, and d for a longer note if you want one. Rows are one per result, so a result the book gives a range to is typed into each row of that range, or the rows are merged by setting lo and hi. A table marked provisional has dice the page could not confirm from the transcriptions: change its dice and rows to match your book. Optional machinery on any row: mod (modifiers passed to later tables, e.g. {\"world.atmosphere\": -1} or {\"count.gas\": 1}), use (roll another table in place of one, e.g. {\"world.terrain\": \"world.terrainIce\"}), and rolls (how many times a colony table is rolled, e.g. {\"colony.faction\": \"D3\"}). Building Better Worlds tables (bbw.*) also take then and unit (a follow-up roll, e.g. \"3D6*2\" hours), and at on the position table (\"moon\" or the planet's number out from the star). Their attribute modifiers go on attr.economy, attr.potential, attr.productivity, attr.maintenance, attr.science and attr.spirit. The development level table is looked up by the attributes' total, so its rows have no dice: set lo and hi to the totals each level covers. A table whose results are all blank is ignored, so you can do one table at a time.",
  "tables": {
   "star.type": {
    "dice": "D6",
@@ -1294,6 +1294,1614 @@
     {
      "lo": 66,
      "hi": 66,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.star.count": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, p.275",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.star.type": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, p.275",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.position": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.radiation": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.size": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.atmosphere": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.climate": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.hydrosphere": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.day": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.feature": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.tilt": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.region.terrain": {
+   "dice": "D66",
+   "ref": "Building Better Worlds appendix, pp.275–278",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    },
+    {
+     "lo": 71,
+     "hi": 71,
+     "n": ""
+    },
+    {
+     "lo": 72,
+     "hi": 72,
+     "n": ""
+    },
+    {
+     "lo": 73,
+     "hi": 73,
+     "n": ""
+    },
+    {
+     "lo": 74,
+     "hi": 74,
+     "n": ""
+    },
+    {
+     "lo": 75,
+     "hi": 75,
+     "n": ""
+    },
+    {
+     "lo": 76,
+     "hi": 76,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.region.resource": {
+   "dice": "D66",
+   "ref": "Building Better Worlds appendix, p.278",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.world.personality": {
+   "dice": "D66",
+   "ref": "Building Better Worlds appendix, p.278",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.colony.sponsors": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.279–280",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.colony.sponsor": {
+   "dice": "2D6",
+   "ref": "Building Better Worlds appendix, pp.279–280",
+   "rows": [
+    {
+     "lo": 2,
+     "hi": 2,
+     "n": ""
+    },
+    {
+     "lo": 3,
+     "hi": 3,
+     "n": ""
+    },
+    {
+     "lo": 4,
+     "hi": 4,
+     "n": ""
+    },
+    {
+     "lo": 5,
+     "hi": 5,
+     "n": ""
+    },
+    {
+     "lo": 6,
+     "hi": 6,
+     "n": ""
+    },
+    {
+     "lo": 7,
+     "hi": 7,
+     "n": ""
+    },
+    {
+     "lo": 8,
+     "hi": 8,
+     "n": ""
+    },
+    {
+     "lo": 9,
+     "hi": 9,
+     "n": ""
+    },
+    {
+     "lo": 10,
+     "hi": 10,
+     "n": ""
+    },
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.colony.mission": {
+   "dice": "D66",
+   "ref": "Building Better Worlds appendix, pp.280, 286",
+   "rows": [
+    {
+     "lo": 11,
+     "hi": 11,
+     "n": ""
+    },
+    {
+     "lo": 12,
+     "hi": 12,
+     "n": ""
+    },
+    {
+     "lo": 13,
+     "hi": 13,
+     "n": ""
+    },
+    {
+     "lo": 14,
+     "hi": 14,
+     "n": ""
+    },
+    {
+     "lo": 15,
+     "hi": 15,
+     "n": ""
+    },
+    {
+     "lo": 16,
+     "hi": 16,
+     "n": ""
+    },
+    {
+     "lo": 21,
+     "hi": 21,
+     "n": ""
+    },
+    {
+     "lo": 22,
+     "hi": 22,
+     "n": ""
+    },
+    {
+     "lo": 23,
+     "hi": 23,
+     "n": ""
+    },
+    {
+     "lo": 24,
+     "hi": 24,
+     "n": ""
+    },
+    {
+     "lo": 25,
+     "hi": 25,
+     "n": ""
+    },
+    {
+     "lo": 26,
+     "hi": 26,
+     "n": ""
+    },
+    {
+     "lo": 31,
+     "hi": 31,
+     "n": ""
+    },
+    {
+     "lo": 32,
+     "hi": 32,
+     "n": ""
+    },
+    {
+     "lo": 33,
+     "hi": 33,
+     "n": ""
+    },
+    {
+     "lo": 34,
+     "hi": 34,
+     "n": ""
+    },
+    {
+     "lo": 35,
+     "hi": 35,
+     "n": ""
+    },
+    {
+     "lo": 36,
+     "hi": 36,
+     "n": ""
+    },
+    {
+     "lo": 41,
+     "hi": 41,
+     "n": ""
+    },
+    {
+     "lo": 42,
+     "hi": 42,
+     "n": ""
+    },
+    {
+     "lo": 43,
+     "hi": 43,
+     "n": ""
+    },
+    {
+     "lo": 44,
+     "hi": 44,
+     "n": ""
+    },
+    {
+     "lo": 45,
+     "hi": 45,
+     "n": ""
+    },
+    {
+     "lo": 46,
+     "hi": 46,
+     "n": ""
+    },
+    {
+     "lo": 51,
+     "hi": 51,
+     "n": ""
+    },
+    {
+     "lo": 52,
+     "hi": 52,
+     "n": ""
+    },
+    {
+     "lo": 53,
+     "hi": 53,
+     "n": ""
+    },
+    {
+     "lo": 54,
+     "hi": 54,
+     "n": ""
+    },
+    {
+     "lo": 55,
+     "hi": 55,
+     "n": ""
+    },
+    {
+     "lo": 56,
+     "hi": 56,
+     "n": ""
+    },
+    {
+     "lo": 61,
+     "hi": 61,
+     "n": ""
+    },
+    {
+     "lo": 62,
+     "hi": 62,
+     "n": ""
+    },
+    {
+     "lo": 63,
+     "hi": 63,
+     "n": ""
+    },
+    {
+     "lo": 64,
+     "hi": 64,
+     "n": ""
+    },
+    {
+     "lo": 65,
+     "hi": 65,
+     "n": ""
+    },
+    {
+     "lo": 66,
+     "hi": 66,
+     "n": ""
+    }
+   ]
+  },
+  "bbw.colony.development": {
+   "dice": "total",
+   "ref": "Building Better Worlds appendix, p.280",
+   "rows": [
+    {
+     "lo": null,
+     "hi": null,
+     "n": ""
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": ""
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": ""
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": ""
+    },
+    {
+     "lo": null,
+     "hi": null,
+     "n": ""
+    },
+    {
+     "lo": null,
+     "hi": null,
      "n": ""
     }
    ]
