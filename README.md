@@ -11,6 +11,7 @@ Built on the same pattern as `jonathanpay/coriolis-tools`: the page owns the mac
 | `tools/alien-worlds/` | Survey. Rolls a star system, its main world and the colony on it, by the core rules or *Building Better Worlds*, line by line, with every modifier carried down the chain. Keeps a gazetteer of charted space. Saves surveys, copies them as Markdown, prints. |
 | `tools/alien-colony/` | Colony Cycle. Keeps a colony campaign in the *Building Better Worlds* style: the colony's six attributes, its command team and its initiatives, and the End of Cycle every six months of game time. Founds a colony from a Survey. |
 | `tools/alien-mission/` | Mission Briefing. Rolls a Colonial Marines mission the core rulebook's way (job, mission, objective, complications, reward, and a plot twist if you want one), set on a world from Survey or one you name. Then the debrief: downtime for the squad and for each Marine spending XP. |
+| `tools/alien-marine/` | Marine Builder. Builds a squad of Colonial Marines the *Colonial Marines Operations Manual* way: specialty, attributes, skills, a talent, field events, rank, personal details and gear, checked against the build rules as you go. Prints a sheet per Marine and hands the squad to Mission Briefing. |
 
 ### Survey
 
@@ -71,6 +72,24 @@ Three tabs.
 
 Any table the data file leaves out still rolls, and shows the number and the page to read it on. Briefings save in this browser as you go, with backups from the side panel.
 
+### Marine Builder
+
+Three tabs.
+
+- **Build.** Seven steps, each checked as you go. A box at the top lists whatever breaks the rules, or says the Marine is built to them.
+  1. **Marine and specialty.** Name, specialty (MOS), rank, and whether this is the unit commander.
+  2. **Attributes.** 14 points, 2 to 4 each, up to 5 in the specialty's key attribute.
+  3. **Skills.** 10 points. At least 1 in Close Combat, Stamina, Ranged Combat, Mobility and both specialty skills; up to 4 in specialty skills, 3 in the rest.
+  4. **Talent.** One from the specialty's list. An NCO may take an Officer talent instead.
+  5. **Field events.** Enlisted Marines roll on table A. NCOs (the unit commander, or a Lance Corporal and up) roll A and B. Pilots and crew chiefs roll C instead. Any +1, talent, item or signature item the event gives goes onto the sheet. Two Marines in a squad can't share an event, and an event that would lift a score past 5 isn't applied: both are flagged to roll again.
+  6. **Personal.** Appearance, personal agenda, Buddy and Rival from the squad, signature item.
+  7. **Gear.** The basic kit, the specialty kit (or swap in the NCO, Officer or Pilot kit), one item from List A, one from List B, and starting cash.
+  - **Random Marine** and **Randomise the rest** roll a legal Marine; adjust from there.
+- **Sheets.** A card per Marine with the totals worked out: Health (Strength, plus talents such as Tough), carrying capacity, talents with their text, field events and gear. **Print sheets** prints these alone.
+- **Data.** Load the data file; download the blank template; see what it fills.
+
+Without a data file you describe your own specialty (key attribute and two skills), name your talent, and field events roll as numbers with the page to read them on. Squads save in this browser as you go, with backups from the side panel. **To Mission Briefing** writes the squad into the open briefing's debrief roster.
+
 ## Private data
 
 The tables and the gazetteer are book text. **They are never committed here, and the tool ships with none.** They live in the private `jonathanpay/alien-rpg` repository under `Tools Data/`, as `alien-worlds-data.private.json`, and are loaded in the browser, where they're held in that device's localStorage only. Colony Cycle's is `alien-colony-data.private.json` (format `alien-colony-data/1`), from the same folder: the development levels, the incident table, all 72 initiatives with their effects, and the Survey results that count as hazards. Nothing is fetched from the network.
@@ -80,6 +99,7 @@ The tables and the gazetteer are book text. **They are never committed here, and
 | `tools/alien-worlds/` | `alien-worlds-data.private.json` | `alien-worlds-data/1` |
 | `tools/alien-colony/` | `alien-colony-data.private.json` | `alien-colony-data/1` |
 | `tools/alien-mission/` | `alien-mission-data.private.json` | `alien-mission-data/1` |
+| `tools/alien-marine/` | `alien-marine-data.private.json` | `alien-marine-data/1` |
 
 `tools/alien-worlds/alien-worlds-template.json` is the empty skeleton: every table id, its dice, one row per possible result, and no words. It's committed on purpose. `model.js` builds it (`blankTemplate()`), and a test fails if the committed file and the model ever disagree.
 
@@ -119,8 +139,8 @@ The transcriptions in `alien-rpg` give the generator's structure from core ruleb
 
     node --test "tests/*.test.mjs"
 
-Node 22 or later, no dependencies. Machinery tests run against `tests/fixtures/alien-worlds.sample.json`, an invented pack: the dice, chaining, modifiers, D66 stepping, `use` and `rolls`, rerolls and picks, gaps, saved-survey validation and Markdown. The Building Better Worlds machinery, all of Colony Cycle's (phases, officers, installations, closing and failing a Cycle, saved colonies), and Mission Briefing's (job, pay, complications, picks, downtime, saved briefings, Markdown) are tested against invented packs inside the test files.
+Node 22 or later, no dependencies. Machinery tests run against `tests/fixtures/alien-worlds.sample.json`, an invented pack: the dice, chaining, modifiers, D66 stepping, `use` and `rolls`, rerolls and picks, gaps, saved-survey validation and Markdown. The Building Better Worlds machinery, all of Colony Cycle's (phases, officers, installations, closing and failing a Cycle, saved colonies), Mission Briefing's (job, pay, complications, picks, downtime, saved briefings, Markdown), and Marine Builder's (every build rule, NCO and crew event tables, event modifiers and the cap at 5, duplicate events, Health and carrying, random Marines, saved squads, Markdown) are tested against invented packs inside the test files.
 
-Four tests read the real packs and skip without them. One founds a colony from a Survey and plays fifty Cycles; another briefs fifty missions on a surveyed world. Point `ALIEN_DATA` at the folder, or keep an `alien-rpg` clone beside this one:
+Five tests read the real packs and skip without them. One founds a colony from a Survey and plays fifty Cycles; another briefs fifty missions on a surveyed world; another rolls thirty random squads and checks every Marine is legal. Point `ALIEN_DATA` at the folder, or keep an `alien-rpg` clone beside this one:
 
     ALIEN_DATA="../alien-rpg/Tools Data" node --test "tests/*.test.mjs"

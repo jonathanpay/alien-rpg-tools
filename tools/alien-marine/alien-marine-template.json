@@ -1,0 +1,336 @@
+{
+ "format": "alien-marine-data/1",
+ "name": "My Colonial Marines tables",
+ "note": "Fill in the words from your own books. mos: id, n, d, key (an attribute id), skills (two skill ids), talents (names), gear (items), events (A or C). talents: name → { d, effect: { health: 2 } or { carry: 2 } }. events A, B and C are D66 tables: rows carry lo, hi, n, d, and what they give: mod ({\"skill.command\": 1}), talent, item, signature. ranks: { n, d, nco, officer }. gear: basic, listA, listB, nco, officer, pilot. agendas and signatures are suggestions; cash is a roll such as \"D6x100\". Attribute ids: strength, agility, wits, empathy. Skill ids: heavyMachinery, stamina, closeCombat, mobility, piloting, rangedCombat, observation, survival, comtech, command, manipulation, medicalAid.",
+ "mos": [
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  },
+  {
+   "id": "",
+   "n": "",
+   "d": "",
+   "key": "",
+   "skills": [],
+   "talents": [],
+   "gear": [],
+   "events": "A"
+  }
+ ],
+ "talents": {},
+ "officerTalents": [],
+ "events": {
+  "A": {
+   "dice": "D66",
+   "rows": [
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    }
+   ]
+  },
+  "B": {
+   "dice": "D66",
+   "rows": [
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    }
+   ]
+  },
+  "C": {
+   "dice": "D66",
+   "rows": [
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    },
+    {
+     "lo": 0,
+     "hi": 0,
+     "n": "",
+     "d": ""
+    }
+   ]
+  }
+ },
+ "ranks": [],
+ "gear": {
+  "basic": [],
+  "listA": [],
+  "listB": [],
+  "nco": [],
+  "officer": [],
+  "pilot": []
+ },
+ "agendas": [],
+ "signatures": [],
+ "cash": ""
+}

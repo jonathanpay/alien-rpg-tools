@@ -22,6 +22,7 @@ const BOOK_FORMATS = [
   'alien-worlds-data',
   'alien-colony-data',
   'alien-mission-data',
+  'alien-marine-data',
 ];
 
 /* A file whose name says it is invented, or is a worked example. Both are written
@@ -56,8 +57,19 @@ function templateLeaks(parsed) {
       leaks.push(`${id} row ${i + 1}: ${JSON.stringify(text.join(' / ')).slice(0, 70)}`);
     }
   }
-  for (const list of ['gazetteer', 'initiatives', 'hazards'])
+  for (const list of ['gazetteer', 'initiatives', 'hazards', 'ranks', 'agendas', 'signatures', 'officerTalents'])
     if (Array.isArray(parsed[list]) && parsed[list].length) leaks.push(`${list}: ${parsed[list].length} entries`);
+  /* The Marine builder's shape: specialties, talents, field events and gear lists. */
+  if (parsed.talents && typeof parsed.talents === 'object' && Object.keys(parsed.talents).length) leaks.push(`talents: ${Object.keys(parsed.talents).length} entries`);
+  for (const [i, m] of (Array.isArray(parsed.mos) ? parsed.mos : []).entries()) {
+    const text = [m.n, m.d].filter(v => typeof v === 'string' && v.trim());
+    if (text.length || (m.talents || []).length || (m.gear || []).length) leaks.push(`mos ${i + 1}: has words`);
+  }
+  for (const [t, tb] of Object.entries(parsed.events || {}))
+    for (const [i, row] of (tb.rows || []).entries())
+      if (['n', 'd', 'talent', 'item', 'signature', 'note'].some(k => typeof row[k] === 'string' && row[k].trim())) leaks.push(`events ${t} row ${i + 1}: has words`);
+  for (const [k, list] of Object.entries(parsed.gear || {}))
+    if (Array.isArray(list) && list.length) leaks.push(`gear.${k}: ${list.length} items`);
   return leaks;
 }
 
