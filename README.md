@@ -12,6 +12,7 @@ Built on the same pattern as `jonathanpay/coriolis-tools`: the page owns the mac
 | `tools/alien-colony/` | Colony Cycle. Keeps a colony campaign in the *Building Better Worlds* style: the colony's six attributes, its command team and its initiatives, and the End of Cycle every six months of game time. Founds a colony from a Survey. |
 | `tools/alien-mission/` | Mission Briefing. Rolls a Colonial Marines mission the core rulebook's way (job, mission, objective, complications, reward, and a plot twist if you want one), set on a world from Survey or one you name. Then the debrief: downtime for the squad and for each Marine spending XP. |
 | `tools/alien-marine/` | Marine Builder. Builds a squad of Colonial Marines the *Colonial Marines Operations Manual* way: specialty, attributes, skills, a talent, field events, rank, personal details and gear, checked against the build rules as you go. Prints a sheet per Marine and hands the squad to Mission Briefing. |
+| `tools/alien-sheets/` | Sheets. Editable, printable sheets for characters, NPCs, ships, colonies and creatures. Brings a Marine in from Marine Builder, and a colony from Survey or Colony Cycle. No data file. |
 
 ### Survey
 
@@ -89,6 +90,28 @@ Three tabs.
 - **Data.** Load the data file; download the blank template; see what it fills.
 
 Without a data file you describe your own specialty (key attribute and two skills), name your talent, and field events roll as numbers with the page to read them on. Squads save in this browser as you go, with backups from the side panel. **To Mission Briefing** writes the squad into the open briefing's debrief roster.
+
+### Sheets
+
+Five kinds of sheet, each kept in this browser, exported, backed up and printed on A4, black on white:
+
+- **Character.** Name, career, human or synthetic, rank or post, buddy, rival, signature item, appearance and personal agenda. The four attributes, each with its three skills. Health now, Health from talents, stress level (gone for a synthetic) and rads, permanent ones among them. The four conditions and four consumables. Armour, weapons and gear with sizes, talents, critical injuries, experience, story points and cash.
+- **NPCs.** A cast of up to a hundred, each with attributes, Health, skills, talents and gear.
+- **Ship.** The stat line (length, crew, FTL rating, signature, thrusters, Hull, Armour rating, cost), hull damage, running silent, sensors or engines down, the crew posts of space combat, armaments, modules, component damage and cargo.
+- **Colony.** Who, where and for whom; the world; the six Building Better Worlds attributes if it has them; who runs it, factions, what's in orbit, hooks and places.
+- **Creature.** Speed, Health, Armour rating, skills, special abilities and a D6 table of signature attacks.
+
+The sheets do the core rulebook's arithmetic. A character's Health is Strength plus whatever talents add. The carry limit is twice Strength, and anything over it is over-encumbered, up to four times Strength. Heavy items take two slots (or three or four), light ones half and tiny ones none. Food and water weigh one item for 1–4 points of supply, two for 5–8, and one more for every four beyond. An item with no size isn't counted, and the sheet says how many are like that. A ship's signature drops one step with its sensors down and two with its engines down, and a jump takes parsecs times its FTL rating in days. Attributes outside 1–5 (8 for a synthetic) and skills outside 0–5 get a warning, not a block.
+
+**Bring in** copies from the other tools in the same browser:
+
+- **Marine Builder:** a Marine becomes a Character, with field events, talent and kit already applied, and buddy and rival by name.
+- **Survey:** a survey becomes a Colony. Every result its data file names goes into the world's notes, and the colony's allegiance, size, mission, factions, orbital components, hooks, sponsors and attributes go into their fields.
+- **Colony Cycle:** a colony comes across with its attributes, development level and command team.
+
+These are copies: change the sheet and the other tool keeps its own. The page imports the other tools' `model.js` by relative path, so this only works with them beside it, as on the site.
+
+Storage: `alien-sheets-v1`. Backups are `alien-sheets-backup/1`, checked in full before anything is added, with new ids and only plain strings, numbers and booleans accepted. The other tools' keys are only read.
 
 ## Private data
 
