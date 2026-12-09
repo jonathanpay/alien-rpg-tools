@@ -12,7 +12,7 @@ Built on the same pattern as `jonathanpay/coriolis-tools`: the page owns the mac
 | `tools/alien-colony/` | Colony Cycle. Keeps a colony campaign in the *Building Better Worlds* style: the colony's six attributes, its command team and its initiatives, and the End of Cycle every six months of game time. Founds a colony from a Survey. |
 | `tools/alien-mission/` | Mission Briefing. Rolls a Colonial Marines mission the core rulebook's way (job, mission, objective, complications, reward, and a plot twist if you want one), set on a world from Survey or one you name. Then the debrief: downtime for the squad and for each Marine spending XP. |
 | `tools/alien-marine/` | Marine Builder. Builds a squad of Colonial Marines the *Colonial Marines Operations Manual* way: specialty, attributes, skills, a talent, field events, rank, personal details and gear, checked against the build rules as you go. Prints a sheet per Marine and hands the squad to Mission Briefing. |
-| `tools/alien-sheets/` | Sheets. Editable, printable sheets for characters, NPCs, ships, colonies and creatures. Brings a Marine in from Marine Builder, and a colony from Survey or Colony Cycle. No data file. |
+| `tools/alien-sheets/` | Sheets. Editable, printable sheets for characters, NPCs, ships, colonies and creatures. Brings a Marine in from Marine Builder, and a colony from Survey or Colony Cycle. Data file (optional): `alien-sheets-data/1`, the core rulebook's careers, talents and gear. |
 
 ### Survey
 
@@ -109,9 +109,11 @@ The sheets do the core rulebook's arithmetic. A character's Health is Strength p
 - **Survey:** a survey becomes a Colony. Every result its data file names goes into the world's notes, and the colony's allegiance, size, mission, factions, orbital components, hooks, sponsors and attributes go into their fields.
 - **Colony Cycle:** a colony comes across with its attributes, development level and command team.
 
+**The data file** (`alien-sheets-data/1`, optional) holds the core rulebook's nine careers, its talents and its gear. Load it on the Data file card and the sheet gains drop-downs. Picking a career marks its key attribute and key skills with ◆ and shows its talents, cash, gear choices, personal agendas, signature items and typical names. Picking a talent, weapon, armour or item fills the rest of its row (text, damage, range, rating, size) without overwriting anything you've typed. Career gear is shown as text only, since the career lists name items differently from the gear tables. Marine Builder's pack, if loaded, adds its weapons and talents to the same lists. `alien-sheets-data-template.json` is the empty shape.
+
 These are copies: change the sheet and the other tool keeps its own. The page imports the other tools' `model.js` by relative path, so this only works with them beside it, as on the site.
 
-Storage: `alien-sheets-v1`. Backups are `alien-sheets-backup/1`, checked in full before anything is added, with new ids and only plain strings, numbers and booleans accepted. The other tools' keys are only read.
+Storage: `alien-sheets-v1`. Backups are `alien-sheets-backup/1`, checked in full before anything is added, with new ids and only plain strings, numbers and booleans accepted. The data file is kept under `alien-sheets-data`. The other tools' keys are only read.
 
 ## Private data
 
@@ -123,6 +125,7 @@ The tables and the gazetteer are book text. **They are never committed here, and
 | `tools/alien-colony/` | `alien-colony-data.private.json` | `alien-colony-data/1` |
 | `tools/alien-mission/` | `alien-mission-data.private.json` | `alien-mission-data/1` |
 | `tools/alien-marine/` | `alien-marine-data.private.json` | `alien-marine-data/1` |
+| `tools/alien-sheets/` | `alien-sheets-data.private.json` | `alien-sheets-data/1` |
 
 `tools/alien-worlds/alien-worlds-template.json` is the empty skeleton: every table id, its dice, one row per possible result, and no words. It's committed on purpose. `model.js` builds it (`blankTemplate()`), and a test fails if the committed file and the model ever disagree.
 
@@ -156,7 +159,7 @@ The transcriptions in `alien-rpg` give the generator's structure from core ruleb
 
 ### The guard
 
-`tests/private-data.test.mjs` fails if a tracked file declares a book-derived format, if a tracked file is named `*.private.*`, if a committed `*-template.json` carries any words, a gazetteer, initiatives or hazards, or if `.gitignore` loses its rules. Add a tool's format to `BOOK_FORMATS` when it gains a data file. It's the Coriolis guard, carried over.
+`tests/private-data.test.mjs` fails if a tracked file declares a book-derived format, if a tracked file is named `*.private.*`, if a committed `*-template.json` carries any words, a gazetteer, initiatives, hazards, careers or gear, or if `.gitignore` loses its rules. Add a tool's format to `BOOK_FORMATS` when it gains a data file. It's the Coriolis guard, carried over.
 
 ## Tests
 

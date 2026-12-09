@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import * as S from '../tools/alien-sheets/model.js';
 import * as MM from '../tools/alien-marine/model.js';
 import * as SM from '../tools/alien-worlds/model.js';
@@ -118,4 +119,83 @@ test('a colony comes across from Colony Cycle with its command team', () => {
   assert.equal(s.tables.people[0].post, 'Colonial Supervisor');
   assert.equal(s.tables.people[0].name, 'Simpson');
   assert.match(s.values.from, /Cycle 3/);
+});
+
+/* ---------- the data file ---------- */
+
+const DATA = {
+  format: S.DATA_FORMAT, name: 'Invented',
+  careers: [{ n: 'Hauler', key: 'strength', skills: ['heavyMachinery', 'stamina', 'flying'], talents: ['Grip', 'Missing'], cash: 'D6×10', agendas: ['Get paid.'], signatures: ['A lucky bolt'], gear: [['Wrench', 'Rope'], ['Bad']] }],
+  talents: [{ n: 'Grip', career: 'Hauler', d: 'Hold on.' }, { n: 'Calm', career: '', d: 'Breathe.' }],
+  gear: [
+    { n: 'Nail gun', group: 'Tools', kind: 'weapon', bonus: '+1', damage: '2', range: 'Short', size: 'Regular', d: 'Loud.' },
+    { n: 'Vest', kind: 'armour', rating: '3', size: 'Light' },
+    { n: 'Wrench', kind: 'item', size: 'Light', d: 'HEAVY MACHINERY +1.' },
+    { n: 'Oddity', kind: 'spell', size: 'Enormous' }
+  ]
+};
+
+test('a data file is read, tidied and checked', () => {
+  const D = S.readData(DATA);
+  assert.equal(D.careers[0].key, 'strength');
+  assert.deepEqual(D.careers[0].skills, ['heavyMachinery', 'stamina'], 'an unknown skill is dropped');
+  assert.ok(D.warnings.some(w => /flying|one of the twelve/.test(w)));
+  assert.ok(D.warnings.some(w => /Missing/.test(w)), 'a career talent missing from the list is flagged');
+  assert.equal(D.gear[3].kind, 'item');
+  assert.equal(D.gear[3].size, '');
+  assert.throws(() => S.readData({ format: 'nope' }));
+  assert.throws(() => S.readData(null));
+});
+
+test('a pick fills its row, and never over what is typed', () => {
+  const D = S.readData(DATA);
+  const w = { name: 'nail gun' };
+  assert.equal(S.fillRow('weapons', w, D), true);
+  assert.deepEqual([w.bonus, w.damage, w.range, w.size, w.notes], ['+1', '2', 'Short', 'Regular', 'Loud.']);
+  const g = { item: 'Wrench', notes: 'mine' };
+  S.fillRow('gear', g, D);
+  assert.equal(g.size, 'Light');
+  assert.equal(g.notes, 'mine', 'what was typed stays');
+  const t = { name: 'Calm' };
+  S.fillRow('talents', t, D);
+  assert.equal(t.notes, 'Breathe.');
+  const v = { armour: 'Vest' };
+  S.fillRow('armour', v, D);
+  assert.deepEqual([v.armourRating, v.armourSize], [3, 'Light']);
+  assert.equal(S.fillRow('weapons', { name: 'Wrench' }, D), false, 'an item is not a weapon');
+  assert.equal(S.fillRow('gear', { item: 'Anything' }, null), false, 'no data file, no fill');
+});
+
+test('a career note names the key attribute, skills, talents, cash and gear', () => {
+  const D = S.readData(DATA);
+  const c = S.careerNote(D, 'hauler');
+  assert.ok(c);
+  const text = c.lines.join(' | ');
+  assert.match(text, /Key attribute Strength/);
+  assert.match(text, /Heavy Machinery, Stamina/);
+  assert.match(text, /Wrench or Rope; Bad/);
+  assert.equal(S.careerNote(D, 'Nobody'), null);
+});
+
+test('book weights become sizes', () => {
+  assert.deepEqual(['0', '1/4', '1/2', '1', '2', '3', '4', '—', ''].map(S.weightToSize), ['Tiny', 'Tiny (¼)', 'Light', 'Regular', 'Heavy', 'Heavy (3)', 'Heavy (4)', '', '']);
+});
+
+test('the committed template is the blank one', () => {
+  assert.deepEqual(json('../tools/alien-sheets/alien-sheets-data-template.json'), JSON.parse(JSON.stringify(S.blankTemplate())));
+});
+
+/* Transcription checks: they read the real file in the private alien-rpg repository, so they skip without it. */
+const REAL = `${process.env.ALIEN_DATA || fileURLToPath(new URL('../../alien-rpg/Tools Data', import.meta.url))}/alien-sheets-data.private.json`;
+const have = existsSync(REAL);
+test('the private data file reads cleanly and covers the nine careers', { skip: !have && 'private data not present' }, () => {
+  const D = S.readData(JSON.parse(readFileSync(REAL, 'utf8')));
+  assert.deepEqual(D.warnings, []);
+  assert.equal(D.careers.length, 9);
+  for (const c of D.careers) {
+    assert.ok(c.key && c.skills.length === 3 && c.talents.length === 3, c.n);
+    for (const t of c.talents) assert.ok(S.findTalent(D, t), `${c.n}: ${t}`);
+  }
+  assert.ok(D.gear.filter(g => g.kind === 'weapon').every(g => g.damage));
+  assert.ok(D.gear.filter(g => g.kind === 'armour').every(g => g.rating));
 });
