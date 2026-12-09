@@ -1,7 +1,7 @@
 import * as M from "./model.js";
 
 const $ = s => document.querySelector(s);
-const KEY = "alien-sheets-v1";
+const KEY = "alien-sheets-v1", DATAKEY = "alien-sheets-data";
 /* Other tools' storage, only ever read. */
 const OTHER = {
   marineData: "alien-marine-data", squads: "alien-marine-squads",
@@ -23,6 +23,9 @@ const el = (tag, attrs = {}, ...children) => {
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
 
 let sheets = [], active, type = "character", startupError = "", loadFailed = false, saveWarning = "";
+/* The data file made from your own book, if one is loaded here. */
+let DATA = null, DATA_ERROR = "";
+try { const raw = read(DATAKEY); if (raw) DATA = M.readData(raw); } catch (e) { DATA_ERROR = e.message; }
 
 /* ---------- the saved sheets ---------- */
 try {
@@ -110,6 +113,7 @@ function table(key, def) {
     const tr = el("tr");
     for (const col of def.cols) {
       const c = control(row, col, `${key}-${i}`, { list: listFor(col[0]) });
+      if (col === def.cols[0] && DATA) c.querySelector("input").addEventListener("change", () => { if (M.fillRow(key, row, DATA)) { touch(); draw(); updateDerived(); } });
       tr.append(el("td", { class: col[2] === "check" ? "c" : null }, c.querySelector("input,textarea,select"), c.querySelector(".print-value")));
     }
     tr.append(el("td", { class: "noprint" }, el("button", { class: "mini", type: "button", text: "×", "aria-label": `Remove ${def.title.toLowerCase()} row ${i + 1}`,
@@ -133,12 +137,22 @@ const stat = (label, value, hot = false) => el("span", { class: hot ? "hot" : nu
 function characterSheet(grid) {
   const s = current(), v = s.values;
   const synth = () => String(v.kind || "").toLowerCase() === "synthetic";
-  grid.append(section("Character", M.characterIdentity, v, { wide: true, opts: fd => (fd[0] === "kind" ? { redraw: true } : {}) }));
+  const ident = section("Character", M.characterIdentity, v, { wide: true, opts: fd => (fd[0] === "kind" ? { redraw: true } : fd[0] === "career" ? { list: "dl-careers" } : {}) });
+  ident.querySelector("#sheet-career").addEventListener("change", () => { if (DATA) render(); });
+  const cn = M.careerNote(DATA, v.career);
+  if (cn) {
+    const box = el("div", { class: "career-note noprint" }, el("p", { class: "note", text: cn.lines.join(" · ") }));
+    const pick = (label, list) => (list.length ? el("details", {}, el("summary", { text: label }), el("ul", {}, list.map(x => el("li", { text: x })))) : null);
+    box.append(...[pick("Personal agendas to choose from", cn.career.agendas), pick("Signature items to choose from", cn.career.signatures), cn.career.names ? pick("Typical names", [cn.career.names]) : null].filter(Boolean));
+    ident.append(box);
+  }
+  grid.append(ident);
   if (v.from) grid.append(el("p", { class: "note wide noprint", text: `Brought in from ${v.from}. It's a copy: changes here stay here.` }));
   const attrs = el("section", { class: "section wide" }, el("h3", { text: "Attributes and skills" }),
     el("div", { class: "attrgrid" }, M.ATTRS.map(([a, label]) => el("div", { class: "attrbox" },
-      control(v, [a, label, "number"], "sheet", { range: "attr", values: v, cls: "attrfield" }),
-      el("div", { class: "skills" }, M.SKILLS[a].map(([k, l]) => control(v, [k, l, "number"], "sheet", { range: "skill", values: v, cls: "skillfield" })))))));
+      control(v, [a, label, "number"], "sheet", { range: "attr", values: v, cls: "attrfield" + (cn && cn.career.key === a ? " key" : "") }),
+      el("div", { class: "skills" }, M.SKILLS[a].map(([k, l]) => control(v, [k, l, "number"], "sheet", { range: "skill", values: v, cls: "skillfield" + (cn && cn.career.skills.includes(k) ? " key" : "") })))))));
+  if (cn) attrs.append(el("p", { class: "note noprint", text: "Marked: the career's key attribute, which can start at 5, and its key skills, which can start at 3." }));
   if (synth()) attrs.append(el("p", { class: "note", text: "A synthetic's two raised attributes can reach 8. Synthetics don't push rolls, have no stress level and never panic." }));
   grid.append(attrs);
   const st = section("Condition", M.characterState.filter(fd => !(synth() && fd[0] === "stress")), v);
@@ -146,7 +160,7 @@ function characterSheet(grid) {
   grid.append(st,
     el("section", { class: "section" }, el("h3", { text: "Conditions" }), el("div", { class: "fields" }, M.CONDITIONS.map(([k, l]) => control(v, [k, l, "check"])))),
     section("Consumables", M.CONSUMABLES.map(([k, l]) => [k, l, "number"]), v),
-    section("Armour", M.armourFields, v),
+    armour(v),
     table("weapons", M.characterTables.weapons), table("gear", M.characterTables.gear));
   const load = el("section", { class: "section wide encumbrance" }, derived(() => {
     const d = M.character(v, s.tables);
@@ -156,12 +170,18 @@ function characterSheet(grid) {
     section("Progress", M.progressFields, v), section("Notes", [["notes", "Notes", "area"]], v, { wide: true }));
 }
 
+function armour(v) {
+  const sec = section("Armour", M.armourFields, v, { opts: fd => (fd[0] === "armour" ? { list: "dl-armour" } : {}) });
+  sec.querySelector("#sheet-armour").addEventListener("change", () => { if (M.fillRow("armour", v, DATA)) { touch(); render(); } });
+  return sec;
+}
+
 function npcSheet(grid) {
   const s = current();
   grid.append(section("Cast", [["name", "Cast name"], ["notes", "Notes", "area"]], s.values, { wide: true }));
   s.entries.forEach((obj, i) => {
     const sec = section(`NPC ${String(i + 1).padStart(2, "0")}`, M.npcFields, obj, { scope: `entry${i}`, cls: "repeat-card",
-      opts: fd => (M.ATTRS.some(a => a[0] === fd[0]) ? { range: "attr", values: obj } : {}) });
+      opts: fd => (M.ATTRS.some(a => a[0] === fd[0]) ? { range: "attr", values: obj } : fd[0] === "role" ? { list: "dl-careers" } : {}) });
     sec.append(derived(() => { const n = M.num(obj.strength); return [stat("Health from Strength", n)]; }),
       el("button", { class: "mini noprint", type: "button", text: "Remove NPC", onclick: () => { s.entries.splice(i, 1); touch(); render(); } }));
     grid.append(sec);
@@ -257,16 +277,38 @@ async function drawBringIn() {
   add(el("p", { class: "small", text: type === "ship" ? "Nothing to bring in for ships yet: fill in the stat line from your book." : type === "creature" ? "Nothing to bring in for creatures: fill in the stat block from your book." : "NPCs are filled in by hand." }));
 }
 
-/* Suggestions for talent and gear names, from Marine Builder's data file if it's loaded in this browser. */
+/* Suggestions for names: this page's data file first, then Marine Builder's if it's loaded in this browser. */
 async function fillLists() {
   const mk = (id, items) => { let d = document.getElementById(id); if (!d) { d = el("datalist", { id }); document.body.append(d); } d.replaceChildren(...[...new Set(items)].filter(Boolean).slice(0, 1500).map(x => el("option", { value: x }))); };
-  let talents = [], gear = [];
+  const kind = k => (DATA ? DATA.gear.filter(g => g.kind === k).map(g => g.n) : []);
+  mk("dl-careers", DATA ? DATA.careers.map(c => c.n) : []);
+  mk("dl-weapons", kind("weapon")); mk("dl-armour", kind("armour"));
+  let talents = DATA ? DATA.talents.map(t => t.n) : [], gear = DATA ? DATA.gear.map(g => g.n) : [];
   const raw = read(OTHER.marineData);
   if (raw) {
     const MM = await sibling("../alien-marine/model.js");
-    try { const P = MM.readPack(raw); talents = Object.keys(P.talents); gear = Object.values(P.gear).flat().filter(x => typeof x === "string"); } catch { /* unreadable: no suggestions */ }
+    try { const P = MM.readPack(raw); talents = [...talents, ...Object.keys(P.talents)]; gear = [...gear, ...Object.values(P.gear).flat().filter(x => typeof x === "string")]; } catch { /* unreadable: no suggestions */ }
   }
   mk("dl-talents", talents); mk("dl-gear", gear);
+}
+
+/* ---------- the data file ---------- */
+function drawData() {
+  const box = $("#data");
+  const summary = DATA
+    ? `${DATA.name}: ${DATA.careers.length} careers, ${DATA.talents.length} talents, ${DATA.gear.length} pieces of gear. Kept in this browser only.`
+    : DATA_ERROR ? `The data file stored here couldn't be read: ${DATA_ERROR}` : "No data file loaded. Every sheet works without one; careers, talents and gear are typed in.";
+  box.replaceChildren(...[el("h2", { text: "Data file" }), el("p", { class: "small", text: summary }),
+    DATA && DATA.warnings.length ? el("details", { class: "small" }, el("summary", { text: `${DATA.warnings.length} things to check` }), el("ul", {}, DATA.warnings.slice(0, 30).map(w => el("li", { text: w })))) : null,
+    el("div", { class: "row actions" },
+      el("button", { class: "btn", type: "button", text: DATA ? "Replace" : "Load a data file", onclick: () => readFile(x => {
+        const next = M.readData(x);
+        try { localStorage.setItem(DATAKEY, JSON.stringify(x)); } catch { throw Error("This browser couldn't store it."); }
+        DATA = next; DATA_ERROR = ""; render(); fillLists(); status("Data file loaded in this browser. Nothing was uploaded.");
+      }) }),
+      DATA || DATA_ERROR ? el("button", { class: "btn quiet", type: "button", text: "Remove", onclick: () => { try { localStorage.removeItem(DATAKEY); } catch { /* storage blocked */ } DATA = null; DATA_ERROR = ""; render(); fillLists(); status("Data file removed from this browser."); } }) : null),
+    el("p", { class: "note" }, "Careers, talents and gear from your own core rulebook, in a JSON file you keep yourself. With one, the career shows its key attribute, skills, talents and gear, and picking a talent, weapon, armour or item fills in its row. ",
+      el("a", { href: "./alien-sheets-data-template.json", download: "alien-sheets-data-template.json", text: "Download the blank template" }), ".")].filter(Boolean));
 }
 
 /* ---------- render ---------- */
@@ -278,7 +320,7 @@ function render() {
   ed.dataset.sheetType = type;
   ed.replaceChildren(el("div", { class: "sheet-title" }, el("div", {}, el("div", { class: "eyebrow", text: `ALIEN · ${M.TYPES[type] === "NPCs" ? "Cast of characters" : M.TYPES[type]} sheet` }), el("h2", { id: "sheet-heading", text: title(s) }))), grid);
   ({ character: characterSheet, npc: npcSheet, ship: shipSheet, colony: colonySheet, creature: creatureSheet })[type](grid);
-  updateDerived(); drawBringIn();
+  updateDerived(); drawBringIn(); drawData();
   requestAnimationFrame(() => document.querySelectorAll("#editor textarea").forEach(grow));
 }
 

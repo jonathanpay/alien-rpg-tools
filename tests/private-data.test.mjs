@@ -23,6 +23,7 @@ const BOOK_FORMATS = [
   'alien-colony-data',
   'alien-mission-data',
   'alien-marine-data',
+  'alien-sheets-data',
 ];
 
 /* A file whose name says it is invented, or is a worked example. Both are written
@@ -57,7 +58,7 @@ function templateLeaks(parsed) {
       leaks.push(`${id} row ${i + 1}: ${JSON.stringify(text.join(' / ')).slice(0, 70)}`);
     }
   }
-  for (const list of ['gazetteer', 'initiatives', 'hazards', 'ranks', 'agendas', 'signatures', 'officerTalents'])
+  for (const list of ['gazetteer', 'initiatives', 'hazards', 'ranks', 'agendas', 'signatures', 'officerTalents', 'careers'])
     if (Array.isArray(parsed[list]) && parsed[list].length) leaks.push(`${list}: ${parsed[list].length} entries`);
   /* The Marine builder's shape: specialties, talents, field events and gear lists. */
   if (parsed.talents && typeof parsed.talents === 'object' && Object.keys(parsed.talents).length) leaks.push(`talents: ${Object.keys(parsed.talents).length} entries`);
@@ -68,7 +69,9 @@ function templateLeaks(parsed) {
   for (const [t, tb] of Object.entries(parsed.events || {}))
     for (const [i, row] of (tb.rows || []).entries())
       if (['n', 'd', 'talent', 'item', 'signature', 'note'].some(k => typeof row[k] === 'string' && row[k].trim())) leaks.push(`events ${t} row ${i + 1}: has words`);
-  for (const [k, list] of Object.entries(parsed.gear || {}))
+  /* Sheets keeps its gear as one list of objects. */
+  if (Array.isArray(parsed.gear) && parsed.gear.length) leaks.push(`gear: ${parsed.gear.length} items`);
+  else for (const [k, list] of Object.entries(parsed.gear || {}))
     if (Array.isArray(list) && list.length) leaks.push(`gear.${k}: ${list.length} items`);
   return leaks;
 }
@@ -147,4 +150,11 @@ test('the sample packs say they are invented', () => {
       assert.match(text, /invented|sample|example|placeholder/i, `${f}: a sample should say in the file that it is made up`);
     }
   }
+});
+
+test('a Sheets template with careers, talents or gear in it is caught', () => {
+  assert.ok(templateLeaks({ careers: [{ n: 'x' }] }).length);
+  assert.ok(templateLeaks({ talents: [{ n: 'x' }] }).length);
+  assert.ok(templateLeaks({ gear: [{ n: 'x' }] }).length);
+  assert.deepEqual(templateLeaks({ careers: [], talents: [], gear: [] }), []);
 });

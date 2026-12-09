@@ -114,6 +114,12 @@ footer.notice a{color:inherit}
 .skillfield>span{font-size:.72rem}
 .skillfield input{max-width:4.5em!important;font-family:var(--font-data)}
 .skillfield .fieldwarn{flex-basis:100%}
+.attrfield.key>span:first-child::after,.skillfield.key>span:first-child::after{content:" ◆";color:var(--accent)}
+.skillfield.key>span:first-child{color:var(--ink)}
+.career-note{margin-top:8px;border-top:1px dashed var(--line-soft);padding-top:6px;flex:1 1 100%}
+.career-note details{font-size:var(--step--1);margin-top:4px}
+.career-note summary{cursor:pointer;color:var(--signal)}
+.career-note ul{margin:4px 0;padding-left:1.2em}
 .derived{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-family:var(--font-data);font-size:.8rem;color:var(--muted)}
 .derived b{color:var(--line);font-weight:500;font-size:1rem}
 .derived .hot,.derived .hot b{color:var(--accent)}
@@ -194,12 +200,13 @@ table.grid input[type=number]{max-width:5em;padding:3px 5px}
       <p class="note">Prints the open sheet on A4, black on white. Use the print dialog to save a PDF.</p>
     </section>
     <section class="card" id="bring"></section>
+    <section class="card" id="data"></section>
   </aside>
   <main id="editor" class="main" aria-label="Sheet editor"></main>
 </div>
 
 <footer class="notice">
-  <p>An unofficial fan tool, not affiliated with, sponsored or endorsed by Free League Publishing (Fria Ligan AB) or 20th Century Studios. <i>ALIEN</i> and its names belong to their owners. No rules text, careers, talents, gear or creatures from the books are included: the page carries the attributes and skills, the field layout and the arithmetic, and what a sheet says is what you type or bring in from the other tools. What you save stays in this browser.</p>
+  <p>An unofficial fan tool, not affiliated with, sponsored or endorsed by Free League Publishing (Fria Ligan AB) or 20th Century Studios. <i>ALIEN</i> and its names belong to their owners. No rules text, careers, talents, gear or creatures from the books are included: the page carries the attributes and skills, the field layout and the arithmetic, and what a sheet says is what you type, bring in from the other tools, or take from a data file you make from your own books and keep yourself. What you save stays in this browser.</p>
 </footer>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <dialog id="confirm"><form method="dialog"><h2>Delete this sheet?</h2><p>This removes the open sheet from this browser. Export it first to keep a copy.</p><div class="row"><button class="btn quiet" value="cancel">Keep it</button><button class="btn" value="delete">Delete</button></div></form></dialog>

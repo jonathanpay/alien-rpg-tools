@@ -44,7 +44,7 @@ export const armourFields = [f("armour", "Armour"), f("armourRating", "Armour ra
 export const progressFields = [f("xp", "Experience points", "number"), f("storyPoints", "Story points", "number"), f("cash", "Cash")];
 export const characterTables = {
   talents: { title: "Talents", cols: [f("name", "Talent"), f("notes", "Notes")], rows: 4, list: "talents" },
-  weapons: { title: "Weapons", cols: [f("name", "Weapon"), f("bonus", "Bonus"), f("damage", "Damage"), f("range", "Range"), f("size", "Size", SIZE_NAMES), f("notes", "Notes")], rows: 3, list: "gear" },
+  weapons: { title: "Weapons", cols: [f("name", "Weapon"), f("bonus", "Bonus"), f("damage", "Damage"), f("range", "Range"), f("size", "Size", SIZE_NAMES), f("notes", "Notes")], rows: 3, list: "weapons" },
   gear: { title: "Gear", cols: [f("item", "Item"), f("size", "Size", SIZE_NAMES), f("qty", "Qty", "number"), f("notes", "Notes")], rows: 10, list: "gear" },
   injuries: { title: "Critical injuries", cols: [f("injury", "Injury"), f("effect", "Effect"), f("healing", "Healing time"), f("healed", "Healed", "check")], rows: 3 }
 };
@@ -229,4 +229,99 @@ export function fromColonyCycle(c, roles, level = "") {
   const label = id => (roles.find(r => r.id === id) || {}).label || id;
   s.tables.people = (c.team || []).map(t => ({ post: text(label(t.role), 200), name: text(t.name, 200), notes: t.pc ? "PC" : "" }));
   return s;
+}
+
+/* ---------- the data file (alien-sheets-data/1) ----------
+ * Made from your own core rulebook and kept in this browser. Everything in it is optional.
+ *   careers  [{ n, key, skills: [skill id], talents: [name], cash, names, agendas: [text], signatures: [text], gear: [[option, option]] }]
+ *   talents  [{ n, career, d }]           career is the career's name, or "" for a general talent
+ *   gear     [{ n, group, kind, bonus, damage, range, size, rating, cost, d }]   kind is weapon, armour or item
+ */
+export const DATA_FORMAT = "alien-sheets-data/1";
+export const DATA_LIMITS = { careers: 60, talents: 400, gear: 1500, list: 12, str: 300, desc: 3000 };
+const S = (x, n = DATA_LIMITS.str) => (typeof x === "string" ? x.trim().slice(0, n) : typeof x === "number" && Number.isFinite(x) ? String(x) : "");
+const SL = (x, n = DATA_LIMITS.list, len = DATA_LIMITS.str) => (Array.isArray(x) ? x.map(v => S(v, len)).filter(Boolean).slice(0, n) : []);
+const ATTR_IDS = ATTRS.map(a => a[0]);
+const SKILL_IDS = SKILL_LIST.map(s => s[0]);
+export const GEAR_KINDS = ["weapon", "armour", "item"];
+export const EMPTY_DATA = { name: "", careers: [], talents: [], gear: [], warnings: [] };
+
+export function readData(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x) || x.format !== DATA_FORMAT) throw Error(`Choose an ALIEN Sheets data file (format ${DATA_FORMAT}).`);
+  const warnings = [];
+  const careers = (Array.isArray(x.careers) ? x.careers : []).filter(c => c && typeof c === "object" && S(c.n)).slice(0, DATA_LIMITS.careers).map(c => {
+    const skills = SL(c.skills, 6, 40).filter(s => SKILL_IDS.includes(s));
+    if (Array.isArray(c.skills) && skills.length !== c.skills.length) warnings.push(`${S(c.n)}: a key skill isn't one of the twelve.`);
+    return {
+      n: S(c.n), key: ATTR_IDS.includes(c.key) ? c.key : "", skills, talents: SL(c.talents), cash: S(c.cash, 40), names: S(c.names, 600),
+      agendas: SL(c.agendas, 12, 600), signatures: SL(c.signatures),
+      gear: (Array.isArray(c.gear) ? c.gear : []).map(g => SL(g, 4)).filter(g => g.length).slice(0, DATA_LIMITS.list)
+    };
+  });
+  const talents = (Array.isArray(x.talents) ? x.talents : []).filter(t => t && typeof t === "object" && S(t.n)).slice(0, DATA_LIMITS.talents)
+    .map(t => ({ n: S(t.n), career: S(t.career), d: S(t.d, DATA_LIMITS.desc) }));
+  const gear = (Array.isArray(x.gear) ? x.gear : []).filter(g => g && typeof g === "object" && S(g.n)).slice(0, DATA_LIMITS.gear).map(g => ({
+    n: S(g.n), group: S(g.group, 80), kind: GEAR_KINDS.includes(g.kind) ? g.kind : "item",
+    bonus: S(g.bonus, 20), damage: S(g.damage, 40), range: S(g.range, 40), size: Object.hasOwn(SIZES, g.size) ? g.size : "",
+    rating: S(g.rating, 20), cost: S(g.cost, 60), d: S(g.d, 600)
+  }));
+  for (const c of careers) for (const t of c.talents) if (!talents.some(x => same(x.n, t))) warnings.push(`${c.n}: the talent ${t} isn't in the talents list.`);
+  return { name: S(x.name, 120) || "Imported data", careers, talents, gear, warnings };
+}
+
+/* The empty skeleton committed as alien-sheets-data-template.json. */
+export function blankTemplate() {
+  return {
+    format: DATA_FORMAT, name: "My ALIEN sheets data",
+    notes: "Fill in from your own core rulebook. careers: { n, key (strength, agility, wits or empathy), skills (ids: "
+      + SKILL_IDS.join(", ") + "), talents (names), cash, names, agendas, signatures, gear ([[\"option\", \"option\"], …]) }. "
+      + "talents: { n, career (the career's name, or blank for a general talent), d }. "
+      + "gear: { n, group, kind (weapon, armour or item), bonus, damage, range, size (" + SIZE_NAMES.join(", ") + "), rating, cost, d }.",
+    careers: [], talents: [], gear: []
+  };
+}
+
+/* A book weight as a sheet size: 0 tiny, ¼, ½ light, 1 regular, 2–4 heavy. A dash (too heavy to carry) or anything
+ * else has no size. */
+export function weightToSize(w) {
+  const s = String(w ?? "").trim();
+  return { "0": "Tiny", "1/4": "Tiny (¼)", "¼": "Tiny (¼)", "1/2": "Light", "½": "Light", "1": "Regular", "2": "Heavy", "3": "Heavy (3)", "4": "Heavy (4)" }[s] || "";
+}
+
+const same = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+export const findCareer = (D, n) => (D ? D.careers.find(c => same(c.n, n)) || null : null);
+export const findTalent = (D, n) => (D ? D.talents.find(t => same(t.n, n)) || null : null);
+export const findGear = (D, n, kind = null) => (D ? D.gear.find(g => same(g.n, n) && (!kind || g.kind === kind)) || null : null);
+
+/* What a named pick fills in on its row, never over anything already typed. Returns whether anything changed. */
+export function fillRow(kind, row, D) {
+  const put = (k, v) => { if (v !== "" && v != null && (row[k] === "" || row[k] == null)) { row[k] = v; return true; } return false; };
+  let changed = false;
+  if (kind === "talents") { const t = findTalent(D, row.name); if (t) changed = put("notes", t.d) || changed; }
+  if (kind === "weapons") {
+    const g = findGear(D, row.name, "weapon");
+    if (g) for (const [k, v] of [["bonus", g.bonus], ["damage", g.damage], ["range", g.range], ["size", g.size], ["notes", g.d]]) changed = put(k, v) || changed;
+  }
+  if (kind === "gear") { const g = findGear(D, row.item); if (g) for (const [k, v] of [["size", g.size], ["notes", g.d]]) changed = put(k, v) || changed; }
+  if (kind === "armour") { const g = findGear(D, row.armour, "armour"); if (g) for (const [k, v] of [["armourRating", M_num(g.rating)], ["armourSize", g.size]]) changed = put(k, v) || changed; }
+  return changed;
+}
+const M_num = v => (num(v) == null ? "" : num(v));
+
+/* A line about a career for the sheet: key attribute, key skills, talents, cash and the gear to choose from. */
+export function careerNote(D, n) {
+  const c = findCareer(D, n);
+  if (!c) return null;
+  const attr = (ATTRS.find(a => a[0] === c.key) || [])[1];
+  const skill = id => (SKILL_LIST.find(s => s[0] === id) || [])[1] || id;
+  return {
+    career: c,
+    lines: [
+      attr ? `Key attribute ${attr}` : "",
+      c.skills.length ? `Key skills ${c.skills.map(skill).join(", ")}` : "",
+      c.talents.length ? `Talents to choose from ${c.talents.join(", ")}` : "",
+      c.cash ? `Cash ${c.cash}` : "",
+      c.gear.length ? `Gear, choose from each pair ${c.gear.map(g => g.join(" or ")).join("; ")}` : ""
+    ].filter(Boolean)
+  };
 }

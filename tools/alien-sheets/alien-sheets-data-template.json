@@ -1,0 +1,8 @@
+{
+ "format": "alien-sheets-data/1",
+ "name": "My ALIEN sheets data",
+ "notes": "Fill in from your own core rulebook. careers: { n, key (strength, agility, wits or empathy), skills (ids: heavyMachinery, stamina, closeCombat, mobility, piloting, rangedCombat, observation, survival, comtech, command, manipulation, medicalAid), talents (names), cash, names, agendas, signatures, gear ([[\"option\", \"option\"], …]) }. talents: { n, career (the career's name, or blank for a general talent), d }. gear: { n, group, kind (weapon, armour or item), bonus, damage, range, size (Regular, Light, Tiny (¼), Tiny, Heavy, Heavy (3), Heavy (4)), rating, cost, d }.",
+ "careers": [],
+ "talents": [],
+ "gear": []
+}
